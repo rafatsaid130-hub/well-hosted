@@ -1,0 +1,172 @@
+// content.js — Well Hosted
+// ===== دليل الكتابة / Writing guide =====
+// - لا تغيّر أي id بعد النشر: تقدم المتدربين محفوظ بالـ id. العناوين (title) غيّرها براحتك.
+// - سؤال: { q:{ar,en}, options:[{ar,en},...], answer:0, feedback:{ar,en} }  (answer = رقم الإجابة الصحيحة يبدأ من 0)
+// - Tab: { title:{ar,en}, body:{ar,en} }   Flip card: { front:{ar,en}, back:{ar,en} }
+// - الموديول: explanation, tabs[], flipCards[], quiz.questions[] (5 أسئلة). الاختبار النهائي: لو finalExam.questions فاضية تُسحب 10 أسئلة مخلوطة من الموديولات.
+// - المهارة: content + quiz.questions[].  معيار الفخامة: reading + scenarios[{ar,en}] + examples[{ar,en}].
+// - أي نص ناقص بلغة يظهر بالإنجليزي. لإضافة لغة: أضفها في LANGS ثم في UI والمحتوى.
+
+export const LANGS = [
+  { code: "ar", label: "عربي", dir: "rtl" },
+  { code: "en", label: "EN", dir: "ltr" }
+];
+
+export const APP_META = {
+  appName: "Well Hosted",
+  footer: {
+    ar: "رأفت شنودة سعيد — مشرف تجربة الضيوف – شيراتون وسانت ريجييس الكويت",
+    en: "Raafat Shenouda Saeed | Guest Experience Supervisor – Sheraton & The St. Regis Kuwait"
+  },
+  welcome: {
+    ar: { pre: "أهلًا بك يا", post: "نرحب بك في منصتنا لاحتراف الضيافة. هنا تصقل مهاراتك وتخطو بثقة نحو تطورك المهني. يسعدنا انضمامك. هيا نصنع معاً تجربة استثنائية لكل ضيف." },
+    en: { pre: "Welcome,", post: "Your platform for mastering the art of hospitality, built to refine your craft and elevate your career. We're glad you're here. Let's make every guest experience exceptional." }
+  },
+  passThreshold: 0.6,
+  storageKey: "well_hosted_state_v1"
+};
+
+export const UI = {
+  ar: {
+    tagline: "أكاديمية تدريب الضيافة", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
+    nameReq: "من فضلك أدخل اسمك للمتابعة.", hi: "مرحباً،",
+    onbDept: "اختر قسمك الأساسي في الفرونت أوفيس", onbSkills: "اختر المهارات التي تهمك (اختيار متعدد)",
+    pDept: "أقسام الفندق (الفرونت أوفيس)", pSkills: "المهارات", pLux: "معايير الفخامة",
+    uDept: "أقسام", uSkill: "مهارات", uStd: "معايير", uMod: "موديولات",
+    navHome: "الرئيسية", navDash: "لوحتي", navProfile: "حسابي",
+    soon: "المحتوى قيد الإضافة.", modQuiz: "اختبار الموديول", skillQuiz: "اختبار المهارة",
+    recap: "ملخص المسار", final: "الاختبار النهائي", finalInfo: "اختبار مختلط من أسئلة القسم. حد النجاح 60%.", startExam: "ابدأ الاختبار",
+    pass: "ناجح (60% فأعلى)", fail: "يلزم 60% للنجاح. حاول مرة أخرى.", retry: "إعادة الاختبار", exit: "خروج", review: "راجع أخطاءك",
+    right: "إجابة صحيحة.", wrong: "إجابة خاطئة.", next: "التالي", finish: "إنهاء",
+    done: "مكتمل", read: "تمت القراءة", rec: "مقترح لك", min: "دقائق", open: "فتح", scen: "مواقف", ex: "أمثلة",
+    dash: "لوحتي", overall: "إنجازك الكلي", resume: "كمّل من حيث توقفت", recFor: "مقترح لك",
+    noRec: "لم تحدد تفضيلات بعد. اخترها من «حسابي».", myProg: "تقدمي", nothing: "لا شيء بعد",
+    nameLbl: "الاسم", save: "حفظ", saved: "تم الحفظ", prefs: "التفضيلات", chDept: "تغيير القسم", chSkills: "تغيير المهارات",
+    reset: "مسح تقدمي", resetAsk: "سيتم مسح كل تقدمك. هل أنت متأكد؟", yes: "نعم، امسح", no: "إلغاء",
+    dataNote: "بياناتك محفوظة على هذا الجهاز فقط، ولا يوجد حساب أو تسجيل دخول."
+  },
+  en: {
+    tagline: "Hospitality Training Academy", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
+    nameReq: "Please enter your name to continue.", hi: "Welcome,",
+    onbDept: "Select your primary Front Office department", onbSkills: "Select the skills you care about (multiple)",
+    pDept: "Front Office Departments", pSkills: "Soft Skills", pLux: "Luxury Standards",
+    uDept: "departments", uSkill: "skills", uStd: "standards", uMod: "modules",
+    navHome: "Home", navDash: "Dashboard", navProfile: "Profile",
+    soon: "Content coming soon.", modQuiz: "Module quiz", skillQuiz: "Skill quiz",
+    recap: "Recap", final: "Final Exam", finalInfo: "A mixed exam from this department's questions. Pass mark 60%.", startExam: "Start exam",
+    pass: "Passed (60%+)", fail: "You need 60% to pass. Try again.", retry: "Retry", exit: "Exit", review: "Review your mistakes",
+    right: "Correct.", wrong: "Incorrect.", next: "Next", finish: "Finish",
+    done: "Completed", read: "Read", rec: "Recommended for you", min: "min", open: "Open", scen: "Scenarios", ex: "Examples",
+    dash: "Dashboard", overall: "Overall progress", resume: "Continue where you left off", recFor: "Recommended for you",
+    noRec: "No preferences yet. Choose them in Profile.", myProg: "My progress", nothing: "Nothing yet",
+    nameLbl: "Name", save: "Save", saved: "Saved", prefs: "Preferences", chDept: "Change department", chSkills: "Change skills",
+    reset: "Reset my progress", resetAsk: "All your progress will be erased. Are you sure?", yes: "Yes, erase", no: "Cancel",
+    dataNote: "Your data is stored on this device only. There is no account or login."
+  }
+};
+
+const makeModule = (id, order, titleAr, titleEn) => ({
+  id,
+  order,
+  title: { ar: titleAr, en: titleEn },
+  explanation: { ar: "", en: "" },
+  tabs: [],
+  flipCards: [],
+  quiz: { passThreshold: 0.6, questions: [] }
+});
+
+export const FRONT_OFFICE_DEPARTMENTS = [
+  {
+    id: "operator-gsc",
+    title: { ar: "الأوبريتور ومركز خدمة الضيوف", en: "Operator and Guest Service Centre" },
+    modules: [
+      makeModule("op-1", 1, "الموديول 1", "Module 1"),
+      makeModule("op-2", 2, "الموديول 2", "Module 2"),
+      makeModule("op-3", 3, "الموديول 3", "Module 3")
+    ],
+    recap: { ar: "", en: "" },
+    finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
+  },
+  {
+    id: "concierge",
+    title: { ar: "الكونسيرج", en: "Concierge" },
+    modules: [
+      makeModule("con-1", 1, "الموديول 1", "Module 1"),
+      makeModule("con-2", 2, "الموديول 2", "Module 2"),
+      makeModule("con-3", 3, "الموديول 3", "Module 3")
+    ],
+    recap: { ar: "", en: "" },
+    finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
+  },
+  {
+    id: "reception",
+    title: { ar: "الاستقبال", en: "Reception" },
+    modules: [
+      makeModule("rec-1", 1, "الموديول 1", "Module 1"),
+      makeModule("rec-2", 2, "الموديول 2", "Module 2"),
+      makeModule("rec-3", 3, "الموديول 3", "Module 3")
+    ],
+    recap: { ar: "", en: "" },
+    finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
+  },
+  {
+    id: "butler-services",
+    title: { ar: "خدمات الباتلر", en: "Butler Services" },
+    modules: [
+      makeModule("but-1", 1, "الموديول 1", "Module 1"),
+      makeModule("but-2", 2, "الموديول 2", "Module 2"),
+      makeModule("but-3", 3, "الموديول 3", "Module 3")
+    ],
+    recap: { ar: "", en: "" },
+    finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
+  },
+  {
+    id: "gro",
+    title: { ar: "علاقات الضيوف", en: "GRO – Guest Relations Officer" },
+    modules: [
+      makeModule("gro-1", 1, "الموديول 1", "Module 1"),
+      makeModule("gro-2", 2, "الموديول 2", "Module 2"),
+      makeModule("gro-3", 3, "الموديول 3", "Module 3")
+    ],
+    recap: { ar: "", en: "" },
+    finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
+  }
+];
+
+export const SOFT_SKILLS = [
+  { id: "active-listening", durationMinutes: 6, title: { ar: "الاستماع الفعّال", en: "Active Listening" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "conflict-resolution", durationMinutes: 6, title: { ar: "احتواء الغضب وحل الخلافات", en: "Conflict Resolution & De-escalation" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "problem-solving", durationMinutes: 6, title: { ar: "حل المشكلات واتخاذ القرار", en: "Problem Solving & Decision Making" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "time-management", durationMinutes: 6, title: { ar: "إدارة الوقت وتحديد الأولويات", en: "Time Management & Prioritization" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "teamwork-communication", durationMinutes: 6, title: { ar: "العمل الجماعي والتواصل بين الأقسام", en: "Teamwork & Inter-departmental Communication" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "adaptability-composure", durationMinutes: 6, title: { ar: "المرونة والهدوء تحت الضغط", en: "Adaptability & Composure Under Pressure" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "clear-communication", durationMinutes: 5, title: { ar: "التواصل الواضح والمنظّم", en: "Clear & Structured Communication" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "cultural-awareness", durationMinutes: 6, title: { ar: "الوعي الثقافي واحترام التنوع", en: "Cultural Awareness & Respect" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "ownership-accountability", durationMinutes: 6, title: { ar: "تحمّل المسؤولية والمتابعة", en: "Ownership & Accountability" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "negotiation-expectations", durationMinutes: 6, title: { ar: "التفاوض وضبط التوقعات", en: "Negotiation & Expectation Setting" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } }
+];
+
+export const LUXURY_STANDARDS = [
+  { id: "graciousness", durationMinutes: 4, title: { ar: "اللباقة والإتيكيت والانطباع الأول", en: "Graciousness & Courtesy" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  {
+    id: "personalization",
+    durationMinutes: 5,
+    title: { ar: "التخصيص والتوقّع", en: "Personalization & Anticipation" },
+    note: { ar: "تشمل تجاوز توقعات الضيف (Exceed Guest Expectations).", en: "Includes exceeding guest expectations." },
+    reading: { ar: "", en: "" },
+    scenarios: [],
+    examples: []
+  },
+  { id: "efficiency", durationMinutes: 4, title: { ar: "الكفاءة وسلاسة الخدمة", en: "Efficiency & Seamlessness" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  { id: "appearance", durationMinutes: 3, title: { ar: "المظهر والحضور", en: "Staff Appearance & Presence" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  { id: "product-detail", durationMinutes: 4, title: { ar: "جودة المكان والنظافة والانتباه للتفاصيل", en: "Product, Cleanliness & Attention to Detail" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  {
+    id: "warmth-discretion",
+    durationMinutes: 5,
+    title: { ar: "الدفء العاطفي والخصوصية", en: "Emotional Warmth & Discretion" },
+    note: { ar: "تشمل الذكاء العاطفي والتعاطف.", en: "Includes Emotional Intelligence and Empathy." },
+    reading: { ar: "", en: "" },
+    scenarios: [],
+    examples: []
+  }
+];

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213D">
+<title>Well Hosted</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Well Hosted">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--gold:#B8924A;--ivory:#FAF7F2;--ink:#2B2B2B;--ok:#3B6E4C;--err:#A63A3A;--line:#E5DEC9;--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+html[dir=ltr] body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+h2,h3{color:var(--navy)}
+header{background:var(--navy);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:2px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.logo{display:block;width:48px;height:48px;flex:none;background:var(--gold);-webkit-mask:url(./icons/logo-mark.png) center/contain no-repeat;mask:url(./icons/logo-mark.png) center/contain no-repeat}
+.bname{font-size:30px;line-height:1.1;font-weight:700}
+.tag{font-size:11px;color:var(--ivory);opacity:.85;margin-top:4px}
+html[dir=ltr] .tag{letter-spacing:1.5px}
+header.slim{padding-block:calc(6px + env(safe-area-inset-top,0px)) 6px}
+header.slim .logo{width:28px;height:28px}header.slim .bname{font-size:18px}header.slim .tag{display:none}
+#tbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:8px}
+#tbar[hidden],footer[hidden],button[hidden]{display:none}
+.tt{font-weight:700;color:var(--navy)}.st{font-size:13px;opacity:.7}
+.bk{background:none;border:0;color:var(--navy);padding:6px;min-height:40px}
+html[dir=ltr] .bk svg{transform:scaleX(-1)}
+button{font:inherit;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font-weight:700;padding:10px 16px;border-radius:10px;min-height:44px}
+button.s{background:transparent}
+button.g{background:transparent;color:var(--ivory);border-color:rgba(184,146,74,.6);min-height:36px;padding:6px 12px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:20px 16px 24px}
+body.nav main{padding-bottom:calc(92px + var(--sb))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(20,33,61,.05)}
+.sp{margin-top:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:820px){.g3,.g2{grid-template-columns:1fr}}
+.portal{text-align:center;cursor:pointer;padding:28px 18px;color:var(--gold)}
+.portal h3{margin:12px 0 4px}.portal p{margin:0;color:var(--ink)}
+.hi{margin-top:0}
+.welcome{background:var(--navy);color:var(--gold);border-radius:18px;padding:40px 22px;text-align:center}
+.welcome h1{font-size:38px;margin:8px 0 14px}
+.welcome p{color:var(--ivory);line-height:1.9;max-width:560px;margin:0 auto 24px}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:16px;margin:12px 0}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.mut{opacity:.7}.err{color:var(--err);font-weight:700;margin-top:6px}.okc{color:var(--ok);font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--gold);background:rgba(184,146,74,.16);color:var(--navy);margin-inline-start:6px}
+.sel{background:rgba(184,146,74,.22)!important}
+.dots{display:flex;gap:12px;justify-content:center;margin:4px 0 16px}
+.dot{width:16px;height:16px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--navy);background:transparent}
+.dot.done{background:var(--ok);border-color:var(--ok)}.dot.on{background:var(--gold);border-color:var(--gold)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--gold)}
+.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.body{line-height:1.9}
+.flip{min-height:100px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.opt{display:block;width:100%;margin:8px 0;text-align:start;background:#fff}
+.opt:disabled{opacity:1}.opt.ok{background:#e6f0e9;border-color:var(--ok)}.opt.no{background:#f6e4e4;border-color:var(--err)}
+footer{text-align:center;padding:16px;font-size:13px;color:#555;border-top:1px solid var(--line)}
+nav{position:fixed;inset-inline:0;bottom:0;background:var(--navy);border-top:1px solid var(--gold);display:none;justify-content:space-around;padding:6px 8px calc(6px + var(--sb));z-index:20}
+body.nav nav{display:flex}
+nav button{background:none;border:0;color:var(--ivory);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;flex:1;padding:4px}
+nav button.on{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i class="logo"></i><div><div class="bname serif" id="bn"></div><div class="tag" id="tg"></div></div></div>
+  <button class="g" id="lang" type="button"></button>
+</header>
+<div id="tbar" hidden></div>
+<main id="app"></main>
+<footer id="foot" hidden></footer>
+<nav id="nav"></nav>
+
+<script type="module">
+import{APP_META as M,LANGS,UI,FRONT_OFFICE_DEPARTMENTS as DEPTS,SOFT_SKILLS as SKILLS,LUXURY_STANDARDS as LUX}from"./content.js";
+
+const $=s=>document.querySelector(s),app=$("#app");
+const D={lang:"ar",screen:"start",userName:"",nameError:false,recDept:"",recSkills:[],editing:false,deptIndex:0,moduleIndex:0,view:"module",skillId:null,luxId:null,doneMods:{},doneSkills:{},doneFinal:{},readLux:{},last:null};
+const load=()=>{try{const r=localStorage.getItem(M.storageKey);return{...D,...(r?JSON.parse(r):{})}}catch{return{...D}}};
+let S=load(),Q=null,tab=0;
+const save=()=>{try{localStorage.setItem(M.storageKey,JSON.stringify(S))}catch{}};
+if(!LANGS.some(l=>l.code===S.lang))S.lang=LANGS[0].code;
+const L=()=>LANGS.find(l=>l.code===S.lang);
+const t=k=>(UI[S.lang]||UI.en)[k]??UI.en[k]??"";
+const tx=o=>o?.[S.lang]||o?.en||o?.ar||"";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const go=(screen,x={})=>{Object.assign(S,x,{screen});Q=null;tab=0;save();render();scrollTo(0,0)};
+const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+
+const I={
+home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+dash:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+key:'<circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v4M21 12v3"/>',
+chat:'<path d="M3 5h12v8H8l-3 3v-3H3z"/><path d="M17 9h4v8h-2v3l-3-3h-5v-2"/>',
+gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/>',
+back:'<path d="M9 5l7 7-7 7"/>'};
+const svg=(n,z=24)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+const modsAll=()=>DEPTS.flatMap(d=>d.modules);
+const doneN=()=>modsAll().filter(m=>S.doneMods[m.id]).length+SKILLS.filter(s=>S.doneSkills[s.id]).length+LUX.filter(x=>S.readLux[x.id]).length;
+const totN=()=>modsAll().length+SKILLS.length+LUX.length;
+const bar=(a,b)=>`<div class="bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const firstOpen=d=>{const i=d.modules.findIndex(m=>!S.doneMods[m.id]);return i<0?0:i};
+const openDept=(i,m)=>go("dept-view",{deptIndex:i,moduleIndex:m??firstOpen(DEPTS[i]),view:"module"});
+const doneIn=d=>d.modules.filter(m=>S.doneMods[m.id]).length;
+
+const FOOT=["start","welcome","onb-dept","onb-skills"],COURSE=["dept-view","skill-view","lux-view"];
+function chrome(){
+  const l=L();document.documentElement.lang=l.code;document.documentElement.dir=l.dir;
+  $("header").className=COURSE.includes(S.screen)?"slim":"";
+  $("#bn").textContent=M.appName;$("#tg").textContent=t("tagline");
+  const lb=$("#lang");lb.hidden=LANGS.length<2;lb.textContent=LANGS[(LANGS.indexOf(l)+1)%LANGS.length].label;
+  const f=FOOT.includes(S.screen);
+  $("#foot").hidden=!f;$("#foot").textContent=M.footer[S.lang]||M.footer.en;
+  document.body.classList.toggle("nav",!f);
+  $("#tbar").hidden=!COURSE.includes(S.screen);
+  const cur=S.screen==="dash"?"dash":S.screen==="profile"?"profile":"home";
+  $("#nav").innerHTML=[["home","home","navHome"],["dash","dash","navDash"],["profile","user","navProfile"]].map(([k,i,n])=>`<button type="button" data-n="${k}" class="${k===cur?"on":""}">${svg(i)}<span>${t(n)}</span></button>`).join("");
+}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.n)};
+$("#lang").onclick=()=>{S.lang=LANGS[(LANGS.indexOf(L())+1)%LANGS.length].code;save();render()};
+function setBar(title,sub,back){
+  const b=$("#tbar");
+  b.innerHTML=`<button class="bk" type="button">${svg("back",22)}</button><div><div class="tt">${title}</div>${sub?`<div class="st">${sub}</div>`:""}</div>`;
+  b.firstChild.onclick=back;
+}
+
+function startQuiz(qs,done){
+  if(!qs||!qs.length){done();return}
+  Q={i:0,ok:0,a:null,w:[],fin:false,qs,done};render();
+}
+function quiz(){
+  if(Q.fin){
+    const r=Q.ok/Q.qs.length,p=r>=M.passThreshold;
+    app.innerHTML=`<div class="card"><h2>${Math.round(r*100)}%</h2><p class="${p?"okc":"err"}">${t(p?"pass":"fail")}</p>${Q.w.length?`<h3>${t("review")}</h3><ul>${Q.w.map(w=>`<li>${w.q}<br><b>${w.c}</b></li>`).join("")}</ul>`:""}<div class="row"><button type="button" id="qa">${t(p?"cont":"retry")}</button><button type="button" class="s" id="qx">${t("exit")}</button></div></div>`;
+    on("#qa",()=>{const{qs,done}=Q;if(p){Q=null;done()}else startQuiz(qs,done)});
+    on("#qx",()=>{Q=null;render()});
+    return;
+  }
+  const it=Q.qs[Q.i],a=Q.a;
+  app.innerHTML=`<div class="card"><p class="mut">${Q.i+1} / ${Q.qs.length}</p><h3>${tx(it.q)}</h3>${it.options.map((o,i)=>`<button type="button" class="s opt ${a===null?"":i===it.answer?"ok":i===a?"no":""}" data-i="${i}" ${a===null?"":"disabled"}>${tx(o)}</button>`).join("")}${a!==null?`<p class="${a===it.answer?"okc":"err"}">${t(a===it.answer?"right":"wrong")} ${tx(it.feedback)}</p><button type="button" id="nx">${t(Q.i+1<Q.qs.length?"next":"finish")}</button>`:""}</div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(Q.a!==null)return;
+    const k=+b.dataset.i;Q.a=k;
+    if(k===it.answer)Q.ok++;else Q.w.push({q:tx(it.q),c:tx(it.options[it.answer])});
+    render();
+  });
+  on("#nx",()=>{if(Q.i+1<Q.qs.length){Q.i++;Q.a=null}else Q.fin=true;render()});
+}
+
+const R={
+start(){
+  app.innerHTML=`<div class="card" style="max-width:460px;margin:16px auto;text-align:center"><img src="./icons/icon-192.png" alt="" width="96" height="96" style="border-radius:22px"><input id="nm" value="${esc(S.userName)}" placeholder="${t("namePh")}" maxlength="40">${S.nameError?`<div class="err">${t("nameReq")}</div>`:""}<button type="button" id="go" style="width:100%;margin-top:8px">${t("start")}</button></div>`;
+  const nm=$("#nm");nm.onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
+  on("#go",()=>{const v=nm.value.trim();if(!v){S.nameError=true;render();return}go("welcome",{userName:v,nameError:false})});
+},
+welcome(){
+  const w=M.welcome[S.lang]||M.welcome.en;
+  app.innerHTML=`<div class="welcome"><div>${w.pre}</div><h1 class="serif">${esc(S.userName)}</h1><p>${w.post}</p><button type="button" id="c">${t("cont")}</button></div>`;
+  on("#c",()=>go("onb-dept"));
+},
+"onb-dept"(){
+  app.innerHTML=`<div class="card"><h2>${t("onbDept")}</h2><div class="g2" style="margin:14px 0">${DEPTS.map(d=>`<button type="button" class="s ${S.recDept===d.id?"sel":""}" data-id="${d.id}">${tx(d.title)}</button>`).join("")}</div><div class="row"><button type="button" class="s" id="sk">${t("skip")}</button><button type="button" id="nx">${t("cont")}</button></div></div>`;
+  app.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{S.recDept=S.recDept===b.dataset.id?"":b.dataset.id;save();render()});
+  on("#sk",()=>go("onb-skills"));on("#nx",()=>go("onb-skills"));
+},
+"onb-skills"(){
+  app.innerHTML=`<div class="card"><h2>${t("onbSkills")}</h2><div class="g2" style="margin:14px 0">${SKILLS.map(s=>`<button type="button" class="s ${S.recSkills.includes(s.id)?"sel":""}" data-id="${s.id}">${tx(s.title)}</button>`).join("")}</div><div class="row"><button type="button" class="s" id="sk">${t("skip")}</button><button type="button" id="nx">${t("cont")}</button></div></div>`;
+  app.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const id=b.dataset.id;S.recSkills=S.recSkills.includes(id)?S.recSkills.filter(x=>x!==id):[...S.recSkills,id];save();render()});
+  const fin=()=>go(S.editing?"profile":"home",{editing:false});
+  on("#sk",fin);on("#nx",fin);
+},
+home(){
+  const P=[["dept-list","key","pDept",`${DEPTS.length} ${t("uDept")} · ${modsAll().length} ${t("uMod")}`],["skills-list","chat","pSkills",`${SKILLS.length} ${t("uSkill")}`],["lux-grid","gem","pLux",`${LUX.length} ${t("uStd")}`]];
+  app.innerHTML=`<h2 class="hi">${t("hi")} ${esc(S.userName)}</h2><div class="g3">${P.map(([s,i,n,c])=>`<div class="card portal" data-go="${s}">${svg(i,56)}<h3>${t(n)}</h3><p>${c}</p></div>`).join("")}</div>`;
+  app.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>go(e.dataset.go));
+},
+"dept-list"(){
+  app.innerHTML=`<h2>${t("pDept")}</h2><div class="g2">${DEPTS.map((d,i)=>{const n=doneIn(d);return`<div class="card"><h3>${tx(d.title)} ${S.recDept===d.id?`<span class="badge">${t("rec")}</span>`:""}</h3>${bar(n,d.modules.length)}<p class="mut">${n} / ${d.modules.length} ${t("done")}${S.doneFinal[d.id]?" ✓":""}</p><button type="button" data-i="${i}">${t("open")}</button></div>`}).join("")}</div>`;
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openDept(+b.dataset.i));
+},
+"skills-list"(){
+  app.innerHTML=`<h2>${t("pSkills")}</h2><div class="g2">${SKILLS.map(s=>`<div class="card"><h3>${tx(s.title)} ${S.recSkills.includes(s.id)?`<span class="badge">${t("rec")}</span>`:""}</h3><p class="mut">${s.durationMinutes} ${t("min")}${S.doneSkills[s.id]?` · <span class="okc">${t("done")}</span>`:""}</p><button type="button" data-id="${s.id}">${t("open")}</button></div>`).join("")}</div>`;
+  app.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>go("skill-view",{skillId:b.dataset.id}));
+},
+"lux-grid"(){
+  app.innerHTML=`<h2>${t("pLux")}</h2><div class="g3">${LUX.map(x=>`<div class="card portal" data-id="${x.id}">${svg("gem",36)}<h3>${tx(x.title)}</h3><p class="mut">${x.durationMinutes} ${t("min")}${S.readLux[x.id]?` · <span class="okc">${t("read")}</span>`:""}</p></div>`).join("")}</div>`;
+  app.querySelectorAll("[data-id]").forEach(e=>e.onclick=()=>go("lux-view",{luxId:e.dataset.id}));
+},
+"dept-view"(){
+  const d=DEPTS[S.deptIndex]||DEPTS[0],m=d.modules[S.moduleIndex]||d.modules[0];
+  const un=i=>i===0||S.doneMods[d.modules[i-1].id],allDone=d.modules.every(x=>S.doneMods[x.id]);
+  if(S.view==="module"){S.last={k:"dept",d:S.deptIndex,m:S.moduleIndex};save()}
+  if(Q){setBar(tx(d.title),"",()=>{Q=null;render()});return quiz()}
+  setBar(tx(d.title),S.view==="module"?tx(m.title):t(S.view==="recap"?"recap":"final"),()=>go("dept-list"));
+  const dots=`<div class="dots">${d.modules.map((x,i)=>`<button type="button" class="dot ${S.doneMods[x.id]?"done":""} ${S.view==="module"&&i===S.moduleIndex?"on":""}" data-d="${i}" ${un(i)?"":"disabled"} aria-label="${esc(tx(x.title))}"></button>`).join("")}</div>`;
+  let b;
+  if(S.view==="module"){
+    b=`<h3>${tx(m.title)}</h3><div class="body">${tx(m.explanation)||`<p class="mut">${t("soon")}</p>`}</div>`
+     +(m.tabs.length?`<div class="tabs">${m.tabs.map((x,i)=>`<button type="button" class="${i===tab?"":"s"}" data-t="${i}">${tx(x.title)}</button>`).join("")}</div><div class="body">${tx(m.tabs[tab]?.body)}</div>`:"")
+     +(m.flipCards.length?`<div class="g2 sp">${m.flipCards.map(c=>`<div class="card flip" data-f="${esc(tx(c.front))}" data-b="${esc(tx(c.back))}">${tx(c.front)}</div>`).join("")}</div>`:"")
+     +`<div class="row sp"><button type="button" id="qz">${t("modQuiz")}</button>${allDone?`<button type="button" class="s" id="rc">${t("recap")}</button>`:""}</div>`;
+  }else if(S.view==="recap"){
+    b=`<h3>${t("recap")}</h3><div class="body">${tx(d.recap)||`<p class="mut">${t("soon")}</p>`}</div><button type="button" id="fx">${t("final")}</button>`;
+  }else b=`<h3>${t("final")}</h3><p>${t("finalInfo")}</p><button type="button" id="sx">${t("startExam")}</button>`;
+  app.innerHTML=`<div class="card">${dots}${b}</div>`;
+  app.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{S.moduleIndex=+x.dataset.d;S.view="module";tab=0;save();render()});
+  app.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=+x.dataset.t;render()});
+  app.querySelectorAll(".flip").forEach(e=>e.onclick=()=>{const o=e.dataset.s==="1";e.dataset.s=o?"0":"1";e.innerHTML=o?e.dataset.f:e.dataset.b});
+  on("#qz",()=>startQuiz(m.quiz.questions,()=>{S.doneMods[m.id]=true;if(S.moduleIndex+1<d.modules.length)S.moduleIndex++;else S.view="recap";tab=0;save();render()}));
+  on("#rc",()=>{S.view="recap";save();render()});
+  on("#fx",()=>{S.view="final";save();render()});
+  on("#sx",()=>{
+    const pool=d.finalExam.questions.length?d.finalExam.questions:d.modules.flatMap(x=>x.quiz.questions);
+    startQuiz(shuffle(pool).slice(0,d.finalExam.questionCount||10),()=>{S.doneFinal[d.id]=true;go("dept-list")});
+  });
+},
+"skill-view"(){
+  const s=SKILLS.find(x=>x.id===S.skillId)||SKILLS[0];
+  S.last={k:"skill",id:s.id};save();
+  setBar(tx(s.title),`${s.durationMinutes} ${t("min")}`,()=>go("skills-list"));
+  if(Q)return quiz();
+  app.innerHTML=`<div class="card"><div class="body">${tx(s.content)||`<p class="mut">${t("soon")}</p>`}</div><button type="button" id="q">${t("skillQuiz")}</button></div>`;
+  on("#q",()=>startQuiz(s.quiz.questions,()=>{S.doneSkills[s.id]=true;go("skills-list")}));
+},
+"lux-view"(){
+  const x=LUX.find(y=>y.id===S.luxId)||LUX[0];
+  S.last={k:"lux",id:x.id};save();
+  setBar(tx(x.title),`${x.durationMinutes} ${t("min")}`,()=>go("lux-grid"));
+  const ls=(k,a)=>a&&a.length?`<h3>${t(k)}</h3><ul>${a.map(i=>`<li>${tx(i)}</li>`).join("")}</ul>`:"";
+  app.innerHTML=`<div class="card">${x.note?`<p><b>${tx(x.note)}</b></p>`:""}<div class="body">${tx(x.reading)||`<p class="mut">${t("soon")}</p>`}</div>${ls("scen",x.scenarios)}${ls("ex",x.examples)}<button type="button" id="b">${t("read")}</button></div>`;
+  on("#b",()=>{S.readLux[x.id]=true;go("lux-grid")});
+},
+dash(){
+  const T=totN(),N=doneN(),p=T?Math.round(N/T*100):0;
+  let lt="",lf=null;const l=S.last;
+  if(l?.k==="dept"&&DEPTS[l.d]){const d=DEPTS[l.d];lt=`${tx(d.title)} › ${tx(d.modules[l.m]?.title)}`;lf=()=>openDept(l.d,l.m)}
+  else if(l?.k==="skill"){const s=SKILLS.find(x=>x.id===l.id);if(s){lt=tx(s.title);lf=()=>go("skill-view",{skillId:s.id})}}
+  else if(l?.k==="lux"){const x=LUX.find(y=>y.id===l.id);if(x){lt=tx(x.title);lf=()=>go("lux-view",{luxId:x.id})}}
+  const rd=DEPTS.find(d=>d.id===S.recDept),rs=SKILLS.filter(s=>S.recSkills.includes(s.id));
+  const rec=rd||rs.length?`<div class="chips">${rd?`<button type="button" class="s" data-rd="1">${tx(rd.title)}</button>`:""}${rs.map(s=>`<button type="button" class="s" data-rs="${s.id}">${tx(s.title)}</button>`).join("")}</div>`:`<p class="mut">${t("noRec")}</p>`;
+  const list=(a,n)=>`<p class="mut">${a.length} / ${n}</p>${a.length?`<ul>${a.map(x=>`<li>${tx(x.title)} ✓</li>`).join("")}</ul>`:`<p class="mut">${t("nothing")}</p>`}`;
+  app.innerHTML=`<h2 class="hi">${t("dash")}</h2><div class="card"><h3>${t("overall")}: ${p}%</h3>${bar(N,T)}</div>${lf?`<div class="card sp"><h3>${t("resume")}</h3><p>${lt}</p><button type="button" id="rs">${t("open")}</button></div>`:""}<div class="card sp"><h3>${t("recFor")}</h3>${rec}</div><h3>${t("myProg")}</h3><div class="g3"><div class="card"><h3>${t("pDept")}</h3>${DEPTS.map(d=>`<p class="mut">${tx(d.title)}: ${doneIn(d)} / ${d.modules.length}</p>${bar(doneIn(d),d.modules.length)}`).join("")}</div><div class="card"><h3>${t("pSkills")}</h3>${list(SKILLS.filter(s=>S.doneSkills[s.id]),SKILLS.length)}</div><div class="card"><h3>${t("pLux")}</h3>${list(LUX.filter(x=>S.readLux[x.id]),LUX.length)}</div></div>`;
+  if(lf)on("#rs",lf);
+  app.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>openDept(DEPTS.indexOf(rd)));
+  app.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>go("skill-view",{skillId:b.dataset.rs}));
+},
+profile(){
+  app.innerHTML=`<h2 class="hi">${t("navProfile")}</h2><div class="card"><label for="nm">${t("nameLbl")}</label><input id="nm" value="${esc(S.userName)}" maxlength="40"><button type="button" id="sv">${t("save")}</button></div><div class="card sp"><h3>${t("prefs")}</h3><div class="row"><button type="button" class="s" id="cd">${t("chDept")}</button><button type="button" class="s" id="cs">${t("chSkills")}</button></div></div><div class="card sp" id="rz"><button type="button" class="s" id="rb">${t("reset")}</button></div><p class="mut">${t("dataNote")}</p>`;
+  on("#sv",()=>{const v=$("#nm").value.trim();if(!v)return;S.userName=v;save();$("#sv").textContent=t("saved")});
+  on("#cd",()=>go("onb-dept",{editing:true}));on("#cs",()=>go("onb-skills",{editing:true}));
+  on("#rb",()=>{
+    $("#rz").innerHTML=`<p>${t("resetAsk")}</p><div class="row"><button type="button" class="s" id="n">${t("no")}</button><button type="button" id="y" style="background:var(--err);border-color:var(--err);color:#fff">${t("yes")}</button></div>`;
+    on("#n",render);
+    on("#y",()=>{Object.assign(S,{doneMods:{},doneSkills:{},doneFinal:{},readLux:{},last:null});save();render()});
+  });
+}
+};
+
+function render(){
+  if(S.screen!=="start"&&!S.userName)S.screen="start";
+  chrome();(R[S.screen]||R.home)();
+}
+render();
+</script>
+</body>
+</html>
