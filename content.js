@@ -16,7 +16,7 @@ export const APP_META = {
   appName: "Well Hosted",
   footer: {
     ar: "رأفت شنودة سعيد — مشرف تجربة الضيوف – شيراتون وسانت ريجييس الكويت",
-    en: "Raafat Shenouda Saeed | Guest Experience Supervisor – Sheraton & The St. Regis Kuwait"
+    en: "Raafat Shenouda Said | Guest Experience Supervisor – Sheraton & The St. Regis Kuwait"
   },
   welcome: {
     ar: { pre: "أهلًا بك يا", post: "نرحب بك في منصتنا لاحتراف الضيافة. هنا تصقل مهاراتك وتخطو بثقة نحو تطورك المهني. يسعدنا انضمامك. هيا نصنع معاً تجربة استثنائية لكل ضيف." },
