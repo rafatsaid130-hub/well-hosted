@@ -31,7 +31,7 @@ export const UI = {
     tagline: "أكاديمية تدريب الضيافة", lvlLbl: "مستوى الخبرة", lvlPh: "اختر مستوى خبرتك", lvlReq: "من فضلك اختر مستوى خبرتك للمتابعة.", warnDept: "من فضلك اختر قسماً للمتابعة، أو اضغط تخطي.", warnSkills: "من فضلك اختر مهارة واحدة على الأقل للمتابعة، أو اضغط تخطي.", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
     nameReq: "من فضلك أدخل اسمك للمتابعة.", hi: "مرحباً،",
     onbDept: "أي قسم تحب أن تتعلم عنه؟", onbSkills: "اختر المهارات التي تهمك (اختيار متعدد)",
-    pDept: "أقسام الفندق (الفرونت أوفيس)", pSkills: "المهارات", pLux: "معايير الفخامة",
+    pDept: "الأقسام الفرعية للمكتب الأمامي", pSkills: "المهارات الناعمة", pLux: "معايير الفخامة",
     uDept: "أقسام", uSkill: "مهارات", uStd: "معايير", uMod: "موديولات",
     navHome: "الرئيسية", navDash: "لوحتي", navProfile: "حسابي",
     soon: "المحتوى قيد الإضافة.", modQuiz: "اختبار الموديول", skillQuiz: "اختبار المهارة",
@@ -42,14 +42,14 @@ export const UI = {
     dash: "لوحتي", overall: "إنجازك الكلي", resume: "كمّل من حيث توقفت", recFor: "مقترح لك",
     noRec: "لم تحدد تفضيلات بعد. اخترها من «حسابي».", myProg: "تقدمي", nothing: "لا شيء بعد",
     nameLbl: "الاسم", save: "حفظ", saved: "تم الحفظ", prefs: "التفضيلات", chDept: "تغيير القسم", chSkills: "تغيير المهارات",
-    reset: "مسح تقدمي", resetAsk: "سيتم مسح كل تقدمك. هل أنت متأكد؟", yes: "نعم، امسح", no: "إلغاء",
+    reset: "مسح تقدمي", resetAsk: "سيتم مسح كل بياناتك وتقدمك، وستبدأ من جديد. هل أنت متأكد؟", exitQ: "هل تريد الخروج من الاختبار؟ سيضيع تقدمك فيه.", yes: "نعم، امسح", no: "إلغاء",
     dataNote: "بياناتك محفوظة على هذا الجهاز فقط، ولا يوجد حساب أو تسجيل دخول."
   },
   en: {
     tagline: "Hospitality Training Academy", lvlLbl: "Experience level", lvlPh: "Select your experience level", lvlReq: "Please select your experience level to continue.", warnDept: "Please select a department to continue, or press Skip.", warnSkills: "Please select at least one skill to continue, or press Skip.", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
     nameReq: "Please enter your name to continue.", hi: "Welcome,",
     onbDept: "Which department would you like to learn about?", onbSkills: "Select the skills you care about (multiple)",
-    pDept: "Front Office Departments", pSkills: "Soft Skills", pLux: "Luxury Standards",
+    pDept: "Front Office Sub-departments", pSkills: "Soft Skills", pLux: "Luxury Standards",
     uDept: "departments", uSkill: "skills", uStd: "standards", uMod: "modules",
     navHome: "Home", navDash: "Dashboard", navProfile: "Profile",
     soon: "Content coming soon.", modQuiz: "Module quiz", skillQuiz: "Skill quiz",
@@ -60,7 +60,7 @@ export const UI = {
     dash: "Dashboard", overall: "Overall progress", resume: "Continue where you left off", recFor: "Recommended for you",
     noRec: "No preferences yet. Choose them in Profile.", myProg: "My progress", nothing: "Nothing yet",
     nameLbl: "Name", save: "Save", saved: "Saved", prefs: "Preferences", chDept: "Change department", chSkills: "Change skills",
-    reset: "Reset my progress", resetAsk: "All your progress will be erased. Are you sure?", yes: "Yes, erase", no: "Cancel",
+    reset: "Reset my progress", resetAsk: "All your data and progress will be erased and you'll start over. Are you sure?", exitQ: "Exit the quiz? Your progress in it will be lost.", yes: "Yes, erase", no: "Cancel",
     dataNote: "Your data is stored on this device only. There is no account or login."
   }
 };
