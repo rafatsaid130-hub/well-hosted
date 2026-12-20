@@ -15,8 +15,8 @@ export const LANGS = [
 export const APP_META = {
   appName: "Well Hosted",
   footer: {
-    ar: "رأفت شنودة سعيد — مشرف تجربة الضيوف – شيراتون وسانت ريجييس الكويت",
-    en: "Raafat Shenouda Said | Guest Experience Supervisor – Sheraton & The St. Regis Kuwait"
+    ar: { a: "مطوّر ومدرّب: رأفت شنودة سعيد", b: "مشرف تجربة الضيوف – شيراتون وسانت ريجيس الكويت" },
+    en: { a: "Developer & Instructor: Raafat Shenouda Said", b: "Guest Experience Supervisor – Sheraton & The St. Regis Kuwait" }
   },
   welcome: {
     ar: { pre: "أهلًا بك يا", post: "نرحب بك في منصتنا لاحتراف الضيافة. هنا تصقل مهاراتك وتخطو بثقة نحو تطورك المهني. يسعدنا انضمامك. هيا نصنع معاً تجربة استثنائية لكل ضيف." },
@@ -28,9 +28,9 @@ export const APP_META = {
 
 export const UI = {
   ar: {
-    tagline: "أكاديمية تدريب الضيافة", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
+    tagline: "أكاديمية تدريب الضيافة", lvlLbl: "مستوى الخبرة", lvlPh: "اختر مستوى خبرتك", lvlReq: "من فضلك اختر مستوى خبرتك للمتابعة.", warnDept: "من فضلك اختر قسماً للمتابعة، أو اضغط تخطي.", warnSkills: "من فضلك اختر مهارة واحدة على الأقل للمتابعة، أو اضغط تخطي.", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
     nameReq: "من فضلك أدخل اسمك للمتابعة.", hi: "مرحباً،",
-    onbDept: "اختر قسمك الأساسي في الفرونت أوفيس", onbSkills: "اختر المهارات التي تهمك (اختيار متعدد)",
+    onbDept: "أي قسم تحب أن تتعلم عنه؟", onbSkills: "اختر المهارات التي تهمك (اختيار متعدد)",
     pDept: "أقسام الفندق (الفرونت أوفيس)", pSkills: "المهارات", pLux: "معايير الفخامة",
     uDept: "أقسام", uSkill: "مهارات", uStd: "معايير", uMod: "موديولات",
     navHome: "الرئيسية", navDash: "لوحتي", navProfile: "حسابي",
@@ -46,9 +46,9 @@ export const UI = {
     dataNote: "بياناتك محفوظة على هذا الجهاز فقط، ولا يوجد حساب أو تسجيل دخول."
   },
   en: {
-    tagline: "Hospitality Training Academy", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
+    tagline: "Hospitality Training Academy", lvlLbl: "Experience level", lvlPh: "Select your experience level", lvlReq: "Please select your experience level to continue.", warnDept: "Please select a department to continue, or press Skip.", warnSkills: "Please select at least one skill to continue, or press Skip.", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
     nameReq: "Please enter your name to continue.", hi: "Welcome,",
-    onbDept: "Select your primary Front Office department", onbSkills: "Select the skills you care about (multiple)",
+    onbDept: "Which department would you like to learn about?", onbSkills: "Select the skills you care about (multiple)",
     pDept: "Front Office Departments", pSkills: "Soft Skills", pLux: "Luxury Standards",
     uDept: "departments", uSkill: "skills", uStd: "standards", uMod: "modules",
     navHome: "Home", navDash: "Dashboard", navProfile: "Profile",
@@ -65,6 +65,14 @@ export const UI = {
   }
 };
 
+export const EXP_LEVELS = [
+  { id: "beginner", title: { ar: "مبتدئ", en: "Beginner" } },
+  { id: "intermediate", title: { ar: "متوسط", en: "Intermediate" } },
+  { id: "advanced", title: { ar: "متقدّم", en: "Advanced" } },
+  { id: "expert", title: { ar: "خبير", en: "Expert" } },
+  { id: "not-in-hospitality", title: { ar: "لا أعمل في مجال الضيافة", en: "Not in hospitality" } }
+];
+
 const makeModule = (id, order, titleAr, titleEn) => ({
   id,
   order,
@@ -77,8 +85,19 @@ const makeModule = (id, order, titleAr, titleEn) => ({
 
 export const FRONT_OFFICE_DEPARTMENTS = [
   {
+    id: "reception",
+    title: { ar: "مكتب الاستقبال", en: "Reception / Front Desk" },
+    modules: [
+      makeModule("rec-1", 1, "الموديول 1", "Module 1"),
+      makeModule("rec-2", 2, "الموديول 2", "Module 2"),
+      makeModule("rec-3", 3, "الموديول 3", "Module 3")
+    ],
+    recap: { ar: "", en: "" },
+    finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
+  },
+  {
     id: "operator-gsc",
-    title: { ar: "الأوبريتور ومركز خدمة الضيوف", en: "Operator and Guest Service Centre" },
+    title: { ar: "مشغّل الهاتف / مركز خدمة الضيوف", en: "Telephone Operator / Guest Service Center" },
     modules: [
       makeModule("op-1", 1, "الموديول 1", "Module 1"),
       makeModule("op-2", 2, "الموديول 2", "Module 2"),
@@ -89,7 +108,7 @@ export const FRONT_OFFICE_DEPARTMENTS = [
   },
   {
     id: "concierge",
-    title: { ar: "الكونسيرج", en: "Concierge" },
+    title: { ar: "مكتب الكونسيرج", en: "Concierge Desk" },
     modules: [
       makeModule("con-1", 1, "الموديول 1", "Module 1"),
       makeModule("con-2", 2, "الموديول 2", "Module 2"),
@@ -99,34 +118,23 @@ export const FRONT_OFFICE_DEPARTMENTS = [
     finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
   },
   {
-    id: "reception",
-    title: { ar: "الاستقبال", en: "Reception" },
+    id: "gro",
+    title: { ar: "علاقات الضيوف (GRO)", en: "Guest Relations - GRO" },
     modules: [
-      makeModule("rec-1", 1, "الموديول 1", "Module 1"),
-      makeModule("rec-2", 2, "الموديول 2", "Module 2"),
-      makeModule("rec-3", 3, "الموديول 3", "Module 3")
+      makeModule("gro-1", 1, "الموديول 1", "Module 1"),
+      makeModule("gro-2", 2, "الموديول 2", "Module 2"),
+      makeModule("gro-3", 3, "الموديول 3", "Module 3")
     ],
     recap: { ar: "", en: "" },
     finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
   },
   {
     id: "butler-services",
-    title: { ar: "خدمات الباتلر", en: "Butler Services" },
+    title: { ar: "خدمة الباتلر", en: "Butler Service" },
     modules: [
       makeModule("but-1", 1, "الموديول 1", "Module 1"),
       makeModule("but-2", 2, "الموديول 2", "Module 2"),
       makeModule("but-3", 3, "الموديول 3", "Module 3")
-    ],
-    recap: { ar: "", en: "" },
-    finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
-  },
-  {
-    id: "gro",
-    title: { ar: "علاقات الضيوف", en: "GRO – Guest Relations Officer" },
-    modules: [
-      makeModule("gro-1", 1, "الموديول 1", "Module 1"),
-      makeModule("gro-2", 2, "الموديول 2", "Module 2"),
-      makeModule("gro-3", 3, "الموديول 3", "Module 3")
     ],
     recap: { ar: "", en: "" },
     finalExam: { passThreshold: 0.6, questionCount: 10, questions: [] }
