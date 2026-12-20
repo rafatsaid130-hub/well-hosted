@@ -23,6 +23,7 @@ export const APP_META = {
     en: { pre: "Welcome,", post: "Your platform for mastering the art of hospitality, built to refine your craft and elevate your career. We're glad you're here. Let's make every guest experience exceptional." }
   },
   passThreshold: 0.6,
+  locksEnabled: false, // false = كل شيء مفتوح للمعاينة. غيّرها إلى true قبل النشر لتفعيل قفل الاختبار والمستوى المتقدم
   storageKey: "well_hosted_state_v1"
 };
 
@@ -36,7 +37,7 @@ export const UI = {
     navHome: "الرئيسية", navDash: "لوحتي", navProfile: "حسابي",
     soon: "المحتوى قيد الإضافة.", modQuiz: "اختبار الموديول", skillQuiz: "اختبار المهارة",
     recap: "ملخص المسار", final: "الاختبار النهائي", finalInfo: "اختبار مختلط من أسئلة القسم. حد النجاح 60%.", startExam: "ابدأ الاختبار",
-    pass: "ناجح (60% فأعلى)", fail: "يلزم 60% للنجاح. حاول مرة أخرى.", retry: "إعادة الاختبار", exit: "خروج", review: "راجع أخطاءك",
+    pass: "ناجح ({n}% أو أكثر)", fail: "يلزم {n}% للنجاح. حاول مرة أخرى.", markDone: "تم الإكمال", retake: "إعادة الاختبار", best: "أفضل نتيجة", luxExam: "اختبر معلوماتك في المعايير الستة", luxExamSub: "{q} سؤال · حد النجاح {p}% أو أكثر", lockExam: "من فضلك أكمل المعايير الستة قبل البدء في الاختبار.", lockAdv: "يُفتح المستوى المتقدم بعد النجاح في اختبار المعايير بنسبة 80% أو أكثر.", retry: "إعادة الاختبار", exit: "خروج", review: "راجع أخطاءك",
     right: "إجابة صحيحة.", wrong: "إجابة خاطئة.", next: "التالي", finish: "إنهاء",
     done: "مكتمل", read: "تمت القراءة", rec: "مقترح لك", min: "دقائق", open: "فتح", scen: "مواقف", ex: "أمثلة",
     dash: "لوحتي", overall: "إنجازك الكلي", resume: "كمّل من حيث توقفت", recFor: "مقترح لك",
@@ -54,7 +55,7 @@ export const UI = {
     navHome: "Home", navDash: "Dashboard", navProfile: "Profile",
     soon: "Content coming soon.", modQuiz: "Module quiz", skillQuiz: "Skill quiz",
     recap: "Recap", final: "Final Exam", finalInfo: "A mixed exam from this department's questions. Pass mark 60%.", startExam: "Start exam",
-    pass: "Passed (60%+)", fail: "You need 60% to pass. Try again.", retry: "Retry", exit: "Exit", review: "Review your mistakes",
+    pass: "Passed ({n}% or more)", fail: "You need {n}% to pass. Try again.", markDone: "Mark as Complete", retake: "Retake Test", best: "Best score", luxExam: "Test your knowledge of the six standards", luxExamSub: "{q} questions · pass mark {p}% or more", lockExam: "Please complete the six standards before starting the exam.", lockAdv: "The advanced level unlocks after passing the standards exam with 80% or more.", retry: "Retry", exit: "Exit", review: "Review your mistakes",
     right: "Correct.", wrong: "Incorrect.", next: "Next", finish: "Finish",
     done: "Completed", read: "Read", rec: "Recommended for you", min: "min", open: "Open", scen: "Scenarios", ex: "Examples",
     dash: "Dashboard", overall: "Overall progress", resume: "Continue where you left off", recFor: "Recommended for you",
@@ -178,3 +179,17 @@ export const LUXURY_STANDARDS = [
     examples: []
   }
 ];
+
+// اختبار معايير الفخامة: 20 سؤال مجمّعين من الستة، النجاح 80% أو أكثر. أضف الأسئلة هنا (نفس شكل أسئلة الموديولات).
+export const LUXURY_EXAM = { passThreshold: 0.8, questionCount: 20, questions: [] };
+
+// المستوى المتقدم (كارت بورجندي): يُفتح بعد النجاح في اختبار المعايير. بالداخل كارتين: فوربس و LQA.
+export const BEYOND_LUXURY = {
+  id: "beyond-luxury",
+  title: { ar: "ما بعد الفخامة", en: "Beyond Luxury" },
+  sub: { ar: "المستوى المتقدم", en: "Advanced level" },
+  items: [
+    { id: "forbes", icon: "star", title: { ar: "معايير فوربس", en: "Forbes Standards" }, reading: { ar: "", en: "" } },
+    { id: "lqa", icon: "shield", title: { ar: "معايير LQA", en: "LQA Standards" }, reading: { ar: "", en: "" } }
+  ]
+};
