@@ -29,7 +29,7 @@ export const APP_META = {
 
 export const UI = {
   ar: {
-    tagline: "أكاديمية تدريب الضيافة", examLbl: "اختبار المعايير", profSum: "ملخص الإنجازات", modsDone: "الموديولات المكتملة", skillsDone: "المهارات المكتملة", examBest: "أفضل نتيجة في اختبار المعايير", prefDept: "القسم المفضّل", prefSkills: "المهارات المفضّلة", none: "غير محدد", clrPrefs: "حذف التفضيلات", clrAsk: "حذف القسم والمهارات المفضّلة؟ تقدّمك لن يتأثر.", backup: "النسخة الاحتياطية", backupNote: "انقل تقدّمك إلى جهاز آخر عبر ملف نسخة احتياطية.", exportP: "تصدير التقدّم", importP: "استيراد التقدّم", impOk: "تم استيراد التقدّم.", impBad: "الملف غير صالح.", impAsk: "سيستبدل الاستيراد تقدّمك الحالي. هل تريد المتابعة؟", lvlLbl: "مستوى الخبرة", lvlPh: "اختر مستوى خبرتك", lvlReq: "من فضلك اختر مستوى خبرتك للمتابعة.", warnDept: "من فضلك اختر قسماً للمتابعة، أو اضغط تخطي.", warnSkills: "من فضلك اختر مهارة واحدة على الأقل للمتابعة، أو اضغط تخطي.", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
+    tagline: "أكاديمية تدريب الضيافة", aboutLink: "عن المنصة", beyondNote: "كل المعلومات الموجودة داخل هذين القسمين منسوبة إلى Forbes وLQA، وليست اجتهاداً شخصياً من منشئ المحتوى، فهو ناقل لما ورد عنهما فقط. هذه المنصة غير تابعة لأي منهما أو معتمدة منهما.", examLbl: "اختبار المعايير", profSum: "ملخص الإنجازات", modsDone: "الموديولات المكتملة", skillsDone: "المهارات المكتملة", examBest: "أفضل نتيجة في اختبار المعايير", prefDept: "القسم المفضّل", prefSkills: "المهارات المفضّلة", none: "غير محدد", clrPrefs: "حذف التفضيلات", clrAsk: "حذف القسم والمهارات المفضّلة؟ تقدّمك لن يتأثر.", backup: "النسخة الاحتياطية", backupNote: "انقل تقدّمك إلى جهاز آخر عبر ملف نسخة احتياطية.", exportP: "تصدير التقدّم", importP: "استيراد التقدّم", impOk: "تم استيراد التقدّم.", impBad: "الملف غير صالح.", impAsk: "سيستبدل الاستيراد تقدّمك الحالي. هل تريد المتابعة؟", lvlLbl: "مستوى الخبرة", lvlPh: "اختر مستوى خبرتك", lvlReq: "من فضلك اختر مستوى خبرتك للمتابعة.", warnDept: "من فضلك اختر قسماً للمتابعة، أو اضغط تخطي.", warnSkills: "من فضلك اختر مهارة واحدة على الأقل للمتابعة، أو اضغط تخطي.", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
     nameReq: "من فضلك أدخل اسمك للمتابعة.", hi: "مرحباً،",
     onbDept: "أي قسم تحب أن تتعلم عنه؟", onbSkills: "اختر المهارات التي تهمك (اختيار متعدد)",
     pDept: "الأقسام الفرعية للمكتب الأمامي", pSkills: "المهارات الناعمة", pLux: "معايير الفخامة",
@@ -47,7 +47,7 @@ export const UI = {
     dataNote: "بياناتك محفوظة على هذا الجهاز فقط، ولا يوجد حساب أو تسجيل دخول."
   },
   en: {
-    tagline: "Hospitality Training Academy", examLbl: "Standards exam", profSum: "Achievements", modsDone: "Modules completed", skillsDone: "Skills completed", examBest: "Best standards exam score", prefDept: "Preferred department", prefSkills: "Preferred skills", none: "Not set", clrPrefs: "Clear preferences", clrAsk: "Clear your preferred department and skills? Your progress won't be affected.", backup: "Backup", backupNote: "Move your progress to another device with a backup file.", exportP: "Export progress", importP: "Import progress", impOk: "Progress imported.", impBad: "Invalid file.", impAsk: "Importing will replace your current progress. Continue?", lvlLbl: "Experience level", lvlPh: "Select your experience level", lvlReq: "Please select your experience level to continue.", warnDept: "Please select a department to continue, or press Skip.", warnSkills: "Please select at least one skill to continue, or press Skip.", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
+    tagline: "Hospitality Training Academy", aboutLink: "About", beyondNote: "All information in these two sections is credited to Forbes and LQA and is not the content creator's personal interpretation. The creator only relays what they have published. This platform is not affiliated with or endorsed by either organization.", examLbl: "Standards exam", profSum: "Achievements", modsDone: "Modules completed", skillsDone: "Skills completed", examBest: "Best standards exam score", prefDept: "Preferred department", prefSkills: "Preferred skills", none: "Not set", clrPrefs: "Clear preferences", clrAsk: "Clear your preferred department and skills? Your progress won't be affected.", backup: "Backup", backupNote: "Move your progress to another device with a backup file.", exportP: "Export progress", importP: "Import progress", impOk: "Progress imported.", impBad: "Invalid file.", impAsk: "Importing will replace your current progress. Continue?", lvlLbl: "Experience level", lvlPh: "Select your experience level", lvlReq: "Please select your experience level to continue.", warnDept: "Please select a department to continue, or press Skip.", warnSkills: "Please select at least one skill to continue, or press Skip.", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
     nameReq: "Please enter your name to continue.", hi: "Welcome,",
     onbDept: "Which department would you like to learn about?", onbSkills: "Select the skills you care about (multiple)",
     pDept: "Front Office Sub-departments", pSkills: "Soft Skills", pLux: "Luxury Standards",
@@ -143,41 +143,25 @@ export const FRONT_OFFICE_DEPARTMENTS = [
 ];
 
 export const SOFT_SKILLS = [
-  { id: "active-listening", durationMinutes: 6, title: { ar: "الاستماع الفعّال", en: "Active Listening" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "conflict-resolution", durationMinutes: 6, title: { ar: "احتواء الغضب وحل الخلافات", en: "Conflict Resolution & De-escalation" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "problem-solving", durationMinutes: 6, title: { ar: "حل المشكلات واتخاذ القرار", en: "Problem Solving & Decision Making" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "time-management", durationMinutes: 6, title: { ar: "إدارة الوقت وتحديد الأولويات", en: "Time Management & Prioritization" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "teamwork-communication", durationMinutes: 6, title: { ar: "العمل الجماعي والتواصل بين الأقسام", en: "Teamwork & Inter-departmental Communication" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "adaptability-composure", durationMinutes: 6, title: { ar: "المرونة والهدوء تحت الضغط", en: "Adaptability & Composure Under Pressure" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "clear-communication", durationMinutes: 5, title: { ar: "التواصل الواضح والمنظّم", en: "Clear & Structured Communication" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "cultural-awareness", durationMinutes: 6, title: { ar: "الوعي الثقافي واحترام التنوع", en: "Cultural Awareness & Respect" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "ownership-accountability", durationMinutes: 6, title: { ar: "تحمّل المسؤولية والمتابعة", en: "Ownership & Accountability" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
-  { id: "negotiation-expectations", durationMinutes: 6, title: { ar: "التفاوض وضبط التوقعات", en: "Negotiation & Expectation Setting" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } }
+  { id: "effective-communication", durationMinutes: 6, icon: "chat", title: { ar: "التواصل الفعّال والاستماع النشط", en: "Effective Communication & Active Listening" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "reliability-discipline", durationMinutes: 6, icon: "clock", title: { ar: "الاعتمادية والانضباط الذاتي", en: "Reliability & Self-Discipline" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "emotional-intelligence", durationMinutes: 6, icon: "heart", title: { ar: "الذكاء العاطفي والتعاطف", en: "Emotional Intelligence & Empathy" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "teamwork-initiative", durationMinutes: 6, icon: "team", title: { ar: "العمل الجماعي والتعاون والمبادرة", en: "Teamwork, Collaboration & Initiative" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "problem-solving-thinking", durationMinutes: 6, icon: "bulb", title: { ar: "حل المشكلات والتفكير النقدي", en: "Problem Solving & Critical Thinking" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "decision-accountability", durationMinutes: 6, icon: "scales", title: { ar: "اتخاذ القرار وتحمّل المسؤولية", en: "Decision Making & Accountability" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "adaptability-change", durationMinutes: 6, icon: "cycle", title: { ar: "المرونة والتكيّف مع التغيير", en: "Adaptability & Embracing Change" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "resilience-pressure", durationMinutes: 6, icon: "shield", title: { ar: "الصمود والعمل تحت الضغط", en: "Resilience & Performance Under Pressure" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "creativity-learning", durationMinutes: 6, icon: "bookspark", title: { ar: "الإبداع والفضول والتعلّم المستمر", en: "Creativity, Curiosity & Continuous Learning" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } },
+  { id: "cultural-awareness", durationMinutes: 6, icon: "globe", title: { ar: "الوعي الثقافي وتقبّل التنوع", en: "Cultural Awareness & Embracing Diversity" }, content: { ar: "", en: "" }, quiz: { passThreshold: 0.6, questions: [] } }
 ];
 
 export const LUXURY_STANDARDS = [
-  { id: "graciousness", durationMinutes: 4, title: { ar: "اللباقة والإتيكيت والانطباع الأول", en: "Graciousness & Courtesy" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
-  {
-    id: "personalization",
-    durationMinutes: 5,
-    title: { ar: "التخصيص والتوقّع", en: "Personalization & Anticipation" },
-    note: { ar: "تشمل تجاوز توقعات الضيف (Exceed Guest Expectations).", en: "Includes exceeding guest expectations." },
-    reading: { ar: "", en: "" },
-    scenarios: [],
-    examples: []
-  },
-  { id: "efficiency", durationMinutes: 4, title: { ar: "الكفاءة وسلاسة الخدمة", en: "Efficiency & Seamlessness" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
-  { id: "appearance", durationMinutes: 3, title: { ar: "المظهر والحضور", en: "Staff Appearance & Presence" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
-  { id: "product-detail", durationMinutes: 4, title: { ar: "جودة المكان والنظافة والانتباه للتفاصيل", en: "Product, Cleanliness & Attention to Detail" }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
-  {
-    id: "warmth-discretion",
-    durationMinutes: 5,
-    title: { ar: "الدفء العاطفي والخصوصية", en: "Emotional Warmth & Discretion" },
-    note: { ar: "تشمل الذكاء العاطفي والتعاطف.", en: "Includes Emotional Intelligence and Empathy." },
-    reading: { ar: "", en: "" },
-    scenarios: [],
-    examples: []
-  }
+  { id: "personalization-anticipation", durationMinutes: 4, icon: "personstar", title: { ar: "التخصيص وتوقّع الاحتياجات", en: "Personalization & Anticipating Needs" }, desc: { ar: "معرفة الضيف كفرد، وتذكّر تفضيلاته، والاستعداد لطلباته قبل أن ينطق بها.", en: "Knowing each guest as an individual, remembering their preferences, and being ready for their requests before they voice them." }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  { id: "detail-excellence", durationMinutes: 4, icon: "lens", title: { ar: "الاهتمام بالتفاصيل والتميّز في التنفيذ", en: "Attention to Detail & Excellence in Execution" }, desc: { ar: "الدقة في كل نقطة تماس، والمعرفة الفنية، والجودة الثابتة (النظافة والترتيب الدائم للمكان).", en: "Precision at every touchpoint, technical knowledge, and consistent quality (constant cleanliness and order of the space)." }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  { id: "privacy-discretion", durationMinutes: 4, icon: "lock", title: { ar: "الخصوصية والتكتّم والاحترافية", en: "Privacy, Discretion & Professionalism" }, desc: { ar: "السرّية، واحترام خصوصية الضيف، والثقة والتصرّف المتزن.", en: "Confidentiality, respect for guest privacy, trust, and composed conduct." }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  { id: "authenticity-warmth", durationMinutes: 4, icon: "smile", title: { ar: "الأصالة والدفء الحقيقي", en: "Authenticity & Genuine Warmth" }, desc: { ar: "خدمة صادقة غير محفوظة، ولطف واهتمام حقيقي بالضيف.", en: "Sincere, unscripted service, with genuine kindness and care for the guest." }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  { id: "elegance-etiquette-attitude", durationMinutes: 4, icon: "crown", title: { ar: "الأناقة والإتيكيت وأسلوب الفخامة", en: "Elegance, Etiquette & Luxury Attitude" }, desc: { ar: "المظهر، وآداب التعامل الراقية، ولغة الفخامة وأسلوبها، والتقديم الفاخر.", en: "Appearance, refined manners, the language and attitude of luxury, and a polished presentation." }, reading: { ar: "", en: "" }, scenarios: [], examples: [] },
+  { id: "destination-experiences", durationMinutes: 4, icon: "pinstar", title: { ar: "التجارب الاستثنائية المرتبطة بالوجهة", en: "Exceptional Destination-Linked Experiences" }, desc: { ar: "لحظات لا تُنسى، وتجارب مميّزة، وروابط أصيلة بالمكان، والانطباع الأول (الاستقبال) والانطباع الأخير (الوداع).", en: "Unforgettable moments, distinctive experiences, authentic ties to the place, the first impression (welcome) and the last impression (farewell)." }, reading: { ar: "", en: "" }, scenarios: [], examples: [] }
 ];
 
 // اختبار معايير الفخامة: 20 سؤال مجمّعين من الستة، النجاح 80% أو أكثر. أضف الأسئلة هنا (نفس شكل أسئلة الموديولات).
@@ -189,7 +173,19 @@ export const BEYOND_LUXURY = {
   title: { ar: "ما بعد الفخامة", en: "Beyond Luxury" },
   sub: { ar: "المستوى المتقدم", en: "Advanced level" },
   items: [
-    { id: "forbes", icon: "star", title: { ar: "معايير فوربس", en: "Forbes Standards" }, reading: { ar: "", en: "" } },
-    { id: "lqa", icon: "shield", title: { ar: "معايير LQA", en: "LQA Standards" }, reading: { ar: "", en: "" } }
+    { id: "forbes", logo: "./images/forbes-stars.png", title: { ar: "تميّز فوربس", en: "Forbes Excellence" }, reading: { ar: "", en: "" } },
+    { id: "lqa", logo: "./images/lqa.png", title: { ar: "معيار قياس LQA", en: "LQA Benchmark" }, reading: { ar: "", en: "" } }
   ]
+};
+
+// صفحة "عن المنصة"
+export const ABOUT = {
+  intro: { title: { ar: "عن المنصة", en: "About" }, body: { ar: "Well Hosted أكاديمية تدريب للضيافة، هدفها صقل مهاراتك وتطوير مسارك المهني.", en: "Well Hosted is a hospitality training academy built to refine your craft and elevate your career." } },
+  inside: { title: { ar: "ماذا ستجد فيها", en: "What's inside" }, items: {
+    ar: ["الأقسام الفرعية للمكتب الأمامي.", "المهارات الناعمة.", "معايير الفخامة، ومستوى متقدم: ما بعد الفخامة."],
+    en: ["Front Office Sub-departments.", "Soft Skills.", "Luxury Standards, plus an advanced level: Beyond Luxury."] } },
+  creator: { title: { ar: "المنشئ", en: "Creator" }, body: { ar: "رأفت شنودة سعيد، مشرف تجربة الضيوف في شيراتون وسانت ريجيس الكويت.", en: "Raafat Shenouda Said, Guest Experience Supervisor at Sheraton & The St. Regis Kuwait." } },
+  disclaimer: { title: { ar: "تنبيه", en: "Disclaimer" }, body: { ar: "المحتوى المنسوب إلى Forbes وLQA يعود لأصحابه، والمنصة غير تابعة لهما أو معتمدة منهما. المحتوى للأغراض التدريبية فقط.", en: "Content credited to Forbes and LQA belongs to its owners. This platform is not affiliated with or endorsed by either. Content is for training purposes only." } },
+  versionLabel: { ar: "الإصدار", en: "Version" },
+  version: "1.0"
 };
