@@ -126,6 +126,19 @@ body.bur .orb{background:radial-gradient(circle at 32% 26%,#8E2B45 0%,#5E1326 55
 .xw.lk{opacity:.8}
 .xt{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}.xw.ex .xt{color:var(--navy)}
 .xs{font-size:14px;opacity:.8;margin-top:4px}
+.pbg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:24px 36px;direction:ltr}
+.pb .tr{height:14px;background:var(--line);border-radius:8px;overflow:hidden}.pb .tr i{display:block;height:100%;border-radius:8px}
+.pb.big .tr{height:22px}
+.pb .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
+.pb .lb span{font-weight:700;color:var(--navy);font-size:15px}.pb .lb b{font-size:20px}.pb.big .lb b{font-size:32px}
+.dd{border-top:4px solid var(--c)}
+.cl{list-style:none;padding:0;margin:0}.cl li{display:flex;gap:10px;align-items:center;padding:6px 0}
+.mk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.mk.y{background:var(--c);border-color:var(--c);color:#fff}
+.pf{text-align:center}.pf .orb{width:92px;height:92px;font-size:40px;color:#E3CA8F;font-weight:700}.pf h2{margin:14px 0 6px}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stt{text-align:center;padding:12px 6px;background:var(--ivory);border-radius:10px}.stt b{display:block;font-size:22px;color:var(--navy)}.stt span{font-size:12px;opacity:.75}
+@media(max-width:820px){.pbg{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
 </style>
 </head>
 <body>
@@ -143,7 +156,7 @@ body.bur .orb{background:radial-gradient(circle at 32% 26%,#8E2B45 0%,#5E1326 55
 import{APP_META as M,LANGS,UI,EXP_LEVELS as EXP,LUXURY_EXAM as LUXEXAM,BEYOND_LUXURY as BEY,FRONT_OFFICE_DEPARTMENTS as DEPTS,SOFT_SKILLS as SKILLS,LUXURY_STANDARDS as LUX}from"./content.js";
 
 const $=s=>document.querySelector(s),app=$("#app");
-const fresh=()=>({lang:"ar",screen:"start",userName:"",nameError:false,level:"",levelError:false,recDept:"",recSkills:[],editing:false,deptIndex:0,moduleIndex:0,view:"module",skillId:null,luxId:null,doneMods:{},doneSkills:{},doneFinal:{},readLux:{},luxPassed:false,luxBest:null,beyondId:null,last:null});
+const fresh=()=>({lang:"ar",screen:"start",userName:"",nameError:false,level:"",levelError:false,recDept:"",recSkills:[],editing:false,deptIndex:0,moduleIndex:0,view:"module",skillId:null,luxId:null,doneMods:{},doneSkills:{},doneFinal:{},readLux:{},onbDone:false,luxPassed:false,luxBest:null,beyondId:null,last:null});
 const load=()=>{try{const r=localStorage.getItem(M.storageKey);return{...fresh(),...(r?JSON.parse(r):{})}}catch{return fresh()}};
 let S=load(),Q=null,tab=0,warn=false,note="";
 const save=()=>{try{localStorage.setItem(M.storageKey,JSON.stringify(S))}catch{}};
@@ -153,7 +166,19 @@ const t=k=>(UI[S.lang]||UI.en)[k]??UI.en[k]??"";
 const tx=o=>o?.[S.lang]||o?.en||o?.ar||"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const leave=f=>{if(Q&&!Q.fin&&!confirm(t("exitQ")))return;f()};
-const go=(screen,x={})=>{Object.assign(S,x,{screen});Q=null;tab=0;warn=false;note="";save();render();scrollTo(0,0)};
+let hi=0,skip=0,curK="";
+const NAVK=["screen","deptIndex","moduleIndex","view","skillId","luxId","beyondId","editing"];
+const snap=()=>{const o={};NAVK.forEach(k=>o[k]=S[k]);return o};
+const hset=push=>{try{const k=JSON.stringify(snap());if(push&&k!==curK)history.pushState({i:++hi,s:JSON.parse(k)},"");else history.replaceState({i:hi,s:JSON.parse(k)},"");curK=k}catch{}};
+const go=(screen,x={})=>{const first=!S.onbDone;Object.assign(S,x,{screen});if(!FOOT.includes(screen))S.onbDone=true;Q=null;tab=0;warn=false;note="";save();hset(!first);render();scrollTo(0,0)};
+addEventListener("popstate",e=>{
+  if(skip){skip=0;return}
+  const st=e.state;if(!st||!st.s)return;
+  if(Q&&!Q.fin&&!confirm(t("exitQ"))){skip=1;history.go(st.i<hi?1:-1);return}
+  hi=st.i;Object.assign(S,st.s);
+  if(S.onbDone&&FOOT.includes(S.screen)&&!S.editing)S.screen="home";
+  Q=null;tab=0;warn=false;note="";save();render();scrollTo(0,0);
+});
 const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 
 const I={
@@ -343,32 +368,51 @@ home(){
   app.innerHTML=`<div class="card"><div class="body">${tx(s.content)||`<p class="mut">${t("soon")}</p>`}</div><button type="button" id="q">${t("skillQuiz")}</button></div>`;
   on("#q",()=>startQuiz(s.quiz.questions,()=>{S.doneSkills[s.id]=true;go("skills-list")},s.quiz.passThreshold));
 },
-"lux-view"(){
-  const x=LUX.find(y=>y.id===S.luxId)||LUX[0];
-  S.last={k:"lux",id:x.id};save();
-  setBar(tx(x.title),`${x.durationMinutes} ${t("min")}`,()=>go("lux-grid"));
-  const ls=(k,a)=>a&&a.length?`<h3>${t(k)}</h3><ul>${a.map(i=>`<li>${tx(i)}</li>`).join("")}</ul>`:"";
-  app.innerHTML=`<div class="card">${x.note?`<p><b>${tx(x.note)}</b></p>`:""}<div class="body">${tx(x.reading)||`<p class="mut">${t("soon")}</p>`}</div>${ls("scen",x.scenarios)}${ls("ex",x.examples)}<button type="button" id="b">${t("read")}</button></div>`;
-  on("#b",()=>{S.readLux[x.id]=true;go("lux-grid")});
-},
 dash(){
-  const T=totN(),N=doneN(),p=T?Math.round(N/T*100):0;
+  const dr=L().dir,pc=(a,b)=>b?Math.round(a/b*100):0;
+  const dA=DEPTS.reduce((a,d)=>a+doneIn(d)+(S.doneFinal[d.id]?1:0),0),dN=DEPTS.reduce((a,d)=>a+d.modules.length+1,0);
+  const sA=SKILLS.filter(s=>S.doneSkills[s.id]).length,sN=SKILLS.length;
+  const lA=LUX.filter(x=>S.readLux[x.id]).length+(S.luxPassed?1:0),lN=LUX.length+1;
+  const pD=pc(dA,dN),pS=pc(sA,sN),pL=pc(lA,lN),pT=Math.round((pD+pS+pL)/3);
+  const C={t:"#3E8E5A",d:"#3F6FA8",s:"#B8924A",l:"#5E1326"};
+  const pb=(n,p,c,big)=>`<div class="pb${big?" big":""}" dir="${dr}"><div class="tr"><i style="width:${p}%;background:${c}"></i></div><div class="lb"><span>${n}</span><b style="color:${c}">${p}%</b></div></div>`;
+  const cb=(a,b,c)=>`<div class="bar"><i style="width:${pc(a,b)}%;background:${c}"></i></div>`;
+  const items=a=>`<ul class="cl">${a.map(([n,d])=>`<li><span class="mk ${d?"y":""}">${d?"✓":""}</span><span>${n}</span></li>`).join("")}</ul>`;
   let lt="",lf=null;const l=S.last;
   if(l?.k==="dept"&&DEPTS[l.d]){const d=DEPTS[l.d];lt=`${tx(d.title)} › ${tx(d.modules[l.m]?.title)}`;lf=()=>openDept(l.d,l.m)}
   else if(l?.k==="skill"){const s=SKILLS.find(x=>x.id===l.id);if(s){lt=tx(s.title);lf=()=>go("skill-view",{skillId:s.id})}}
   else if(l?.k==="lux"){const x=LUX.find(y=>y.id===l.id);if(x){lt=tx(x.title);lf=()=>go("lux-view",{luxId:x.id})}}
   const rd=DEPTS.find(d=>d.id===S.recDept),rs=SKILLS.filter(s=>S.recSkills.includes(s.id));
   const rec=rd||rs.length?`<div class="chips">${rd?`<button type="button" class="s" data-rd="1">${tx(rd.title)}</button>`:""}${rs.map(s=>`<button type="button" class="s" data-rs="${s.id}">${tx(s.title)}</button>`).join("")}</div>`:`<p class="mut">${t("noRec")}</p>`;
-  const list=(a,n)=>`<p class="mut">${a.length} / ${n}</p>${a.length?`<ul>${a.map(x=>`<li>${tx(x.title)} ✓</li>`).join("")}</ul>`:`<p class="mut">${t("nothing")}</p>`}`;
-  app.innerHTML=`<h2 class="hi">${t("dash")}</h2><div class="card"><h3>${t("overall")}: ${p}%</h3>${bar(N,T)}</div>${lf?`<div class="card sp"><h3>${t("resume")}</h3><p>${lt}</p><button type="button" id="rs">${t("open")}</button></div>`:""}<div class="card sp"><h3>${t("recFor")}</h3>${rec}</div><h3>${t("myProg")}</h3><div class="g3"><div class="card"><h3>${t("pDept")}</h3>${DEPTS.map(d=>`<p class="mut">${tx(d.title)}: ${doneIn(d)} / ${d.modules.length}</p>${bar(doneIn(d),d.modules.length)}`).join("")}</div><div class="card"><h3>${t("pSkills")}</h3>${list(SKILLS.filter(s=>S.doneSkills[s.id]),SKILLS.length)}</div><div class="card"><h3>${t("pLux")}</h3>${list(LUX.filter(x=>S.readLux[x.id]),LUX.length)}</div></div>`;
+  app.innerHTML=`<h2 class="hi">${t("dash")}</h2><div class="card"><div class="pbg">${pb(t("overall"),pT,C.t,true)}${pb(t("pDept"),pD,C.d)}${pb(t("pSkills"),pS,C.s)}${pb(t("pLux"),pL,C.l)}</div></div>${lf?`<div class="card sp"><h3>${t("resume")}</h3><p>${lt}</p><button type="button" id="rs">${t("open")}</button></div>`:""}<div class="card sp"><h3>${t("recFor")}</h3>${rec}</div><h3>${t("myProg")}</h3><div class="g3"><div class="card dd" style="--c:${C.d}"><h3>${t("pDept")}</h3>${DEPTS.map(d=>{const a=doneIn(d)+(S.doneFinal[d.id]?1:0),b=d.modules.length+1;return`<p class="mut" style="margin:10px 0 2px">${tx(d.title)}: ${a} / ${b}</p>${cb(a,b,C.d)}`}).join("")}</div><div class="card dd" style="--c:${C.s}"><h3>${t("pSkills")}</h3>${items(SKILLS.map(s=>[tx(s.title),S.doneSkills[s.id]]))}</div><div class="card dd" style="--c:${C.l}"><h3>${t("pLux")}</h3>${items([...LUX.map(x=>[tx(x.title),S.readLux[x.id]]),[t("examLbl"),S.luxPassed]])}</div></div>`;
   if(lf)on("#rs",lf);
   app.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>openDept(DEPTS.indexOf(rd)));
   app.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>go("skill-view",{skillId:b.dataset.rs}));
 },
 profile(){
-  app.innerHTML=`<h2 class="hi">${t("navProfile")}</h2><div class="card"><label for="nm">${t("nameLbl")}</label><input id="nm" value="${esc(S.userName)}" maxlength="40"><label for="lv">${t("lvlLbl")}</label><select id="lv" style="margin-top:12px">${lvOpts()}</select><button type="button" id="sv">${t("save")}</button></div><div class="card sp"><h3>${t("prefs")}</h3><div class="row"><button type="button" class="s" id="cd">${t("chDept")}</button><button type="button" class="s" id="cs">${t("chSkills")}</button></div></div><div class="card sp" id="rz"><button type="button" class="s" id="rb">${t("reset")}</button></div><p class="mut">${t("dataNote")}</p>`;
-  on("#sv",()=>{const v=$("#nm").value.trim(),l=$("#lv").value;if(!v||!l)return;S.userName=v;S.level=l;save();$("#sv").textContent=t("saved")});
+  const lv=EXP.find(o=>o.id===S.level),ini=([...S.userName][0]||"?").toUpperCase(),sep=S.lang==="ar"?"، ":", ";
+  const rd=DEPTS.find(d=>d.id===S.recDept),rs=SKILLS.filter(s=>S.recSkills.includes(s.id));
+  const mN=modsAll().length,mD=modsAll().filter(m=>S.doneMods[m.id]).length,sD=SKILLS.filter(s=>S.doneSkills[s.id]).length;
+  const st=(n,v)=>`<div class="stt"><b>${v}</b><span>${t(n)}</span></div>`;
+  app.innerHTML=`<div class="card pf"><div class="orb serif">${esc(ini)}</div><h2>${esc(S.userName)}</h2>${lv?`<span class="badge">${esc(tx(lv.title))}</span>`:""}</div>
+  <div class="card sp"><label for="nm">${t("nameLbl")}</label><input id="nm" value="${esc(S.userName)}" maxlength="40"><label for="lv">${t("lvlLbl")}</label><select id="lv" style="margin-top:12px">${lvOpts()}</select><button type="button" id="sv">${t("save")}</button></div>
+  <div class="card sp"><h3>${t("profSum")}</h3><div class="sts">${st("modsDone",`${mD} / ${mN}`)}${st("skillsDone",`${sD} / ${SKILLS.length}`)}${st("examBest",S.luxBest!=null?S.luxBest+"%":"—")}</div></div>
+  <div class="card sp"><h3>${t("prefs")}</h3><p><b>${t("prefDept")}:</b> ${rd?esc(tx(rd.title)):t("none")}</p><p><b>${t("prefSkills")}:</b> ${rs.length?rs.map(s=>esc(tx(s.title))).join(sep):t("none")}</p><div class="row"><button type="button" class="s" id="cd">${t("chDept")}</button><button type="button" class="s" id="cs">${t("chSkills")}</button>${rd||rs.length?`<button type="button" class="s" id="cp">${t("clrPrefs")}</button>`:""}</div></div>
+  <div class="card sp"><h3>${t("backup")}</h3><p class="mut">${t("backupNote")}</p><div class="row"><button type="button" class="s" id="ex">${t("exportP")}</button><button type="button" class="s" id="im">${t("importP")}</button></div><input type="file" id="fi" accept=".json,application/json" hidden><div id="bm"></div></div>
+  <div class="card sp" id="rz"><button type="button" class="s" id="rb">${t("reset")}</button></div><p class="mut">${t("dataNote")}</p>`;
+  on("#sv",()=>{const v=$("#nm").value.trim(),l=$("#lv").value;if(!v||!l)return;S.userName=v;S.level=l;save();render();$("#sv").textContent=t("saved")});
   on("#cd",()=>go("onb-dept",{editing:true}));on("#cs",()=>go("onb-skills",{editing:true}));
+  on("#cp",()=>{if(confirm(t("clrAsk"))){S.recDept="";S.recSkills=[];save();render()}});
+  on("#ex",()=>{const b=new Blob([JSON.stringify({app:"well-hosted",v:1,data:S})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="well-hosted-progress.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+  on("#im",()=>$("#fi").click());
+  $("#fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{let d=null;try{const j=JSON.parse(r.result);if(j&&j.app==="well-hosted")d=j.data}catch{}
+      if(!d||typeof d.userName!=="string"||!d.userName.trim()||!EXP.some(o=>o.id===d.level)){$("#bm").innerHTML=`<p class="err">${t("impBad")}</p>`;return}
+      if(!confirm(t("impAsk")))return;
+      const isO=v=>v&&typeof v==="object"&&!Array.isArray(v),n={userName:d.userName.trim().slice(0,40),level:d.level,recDept:typeof d.recDept==="string"?d.recDept:"",recSkills:Array.isArray(d.recSkills)?d.recSkills.filter(x=>typeof x==="string"):[],luxPassed:!!d.luxPassed,luxBest:typeof d.luxBest==="number"?d.luxBest:null};
+      ["doneMods","doneSkills","doneFinal","readLux"].forEach(k=>n[k]=isO(d[k])?d[k]:{});
+      S={...fresh(),...n,onbDone:true,lang:S.lang,screen:"profile"};save();render();$("#bm").innerHTML=`<p class="okc">${t("impOk")}</p>`};
+    r.readAsText(f)};
   on("#rb",()=>{
     $("#rz").innerHTML=`<p>${t("resetAsk")}</p><div class="row"><button type="button" class="s" id="n">${t("no")}</button><button type="button" id="y" style="background:var(--err);border-color:var(--err);color:#fff">${t("yes")}</button></div>`;
     on("#n",render);
@@ -379,8 +423,9 @@ profile(){
 
 function render(){
   if(S.screen!=="start"&&(!S.userName||!S.level))S.screen="start";
-  chrome();(R[S.screen]||R.home)();fitTag();
+  chrome();(R[S.screen]||R.home)();fitTag();hset(false);
 }
+if(!FOOT.includes(S.screen))S.onbDone=true;hi=(history.state&&history.state.i)||0;
 render();addEventListener("resize",fitTag);document.fonts&&document.fonts.ready.then(fitTag);
 </script>
 </body>

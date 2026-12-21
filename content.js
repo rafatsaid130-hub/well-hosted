@@ -29,7 +29,7 @@ export const APP_META = {
 
 export const UI = {
   ar: {
-    tagline: "أكاديمية تدريب الضيافة", lvlLbl: "مستوى الخبرة", lvlPh: "اختر مستوى خبرتك", lvlReq: "من فضلك اختر مستوى خبرتك للمتابعة.", warnDept: "من فضلك اختر قسماً للمتابعة، أو اضغط تخطي.", warnSkills: "من فضلك اختر مهارة واحدة على الأقل للمتابعة، أو اضغط تخطي.", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
+    tagline: "أكاديمية تدريب الضيافة", examLbl: "اختبار المعايير", profSum: "ملخص الإنجازات", modsDone: "الموديولات المكتملة", skillsDone: "المهارات المكتملة", examBest: "أفضل نتيجة في اختبار المعايير", prefDept: "القسم المفضّل", prefSkills: "المهارات المفضّلة", none: "غير محدد", clrPrefs: "حذف التفضيلات", clrAsk: "حذف القسم والمهارات المفضّلة؟ تقدّمك لن يتأثر.", backup: "النسخة الاحتياطية", backupNote: "انقل تقدّمك إلى جهاز آخر عبر ملف نسخة احتياطية.", exportP: "تصدير التقدّم", importP: "استيراد التقدّم", impOk: "تم استيراد التقدّم.", impBad: "الملف غير صالح.", impAsk: "سيستبدل الاستيراد تقدّمك الحالي. هل تريد المتابعة؟", lvlLbl: "مستوى الخبرة", lvlPh: "اختر مستوى خبرتك", lvlReq: "من فضلك اختر مستوى خبرتك للمتابعة.", warnDept: "من فضلك اختر قسماً للمتابعة، أو اضغط تخطي.", warnSkills: "من فضلك اختر مهارة واحدة على الأقل للمتابعة، أو اضغط تخطي.", start: "ابدأ", cont: "متابعة", skip: "تخطي", namePh: "اكتب اسمك هنا",
     nameReq: "من فضلك أدخل اسمك للمتابعة.", hi: "مرحباً،",
     onbDept: "أي قسم تحب أن تتعلم عنه؟", onbSkills: "اختر المهارات التي تهمك (اختيار متعدد)",
     pDept: "الأقسام الفرعية للمكتب الأمامي", pSkills: "المهارات الناعمة", pLux: "معايير الفخامة",
@@ -47,7 +47,7 @@ export const UI = {
     dataNote: "بياناتك محفوظة على هذا الجهاز فقط، ولا يوجد حساب أو تسجيل دخول."
   },
   en: {
-    tagline: "Hospitality Training Academy", lvlLbl: "Experience level", lvlPh: "Select your experience level", lvlReq: "Please select your experience level to continue.", warnDept: "Please select a department to continue, or press Skip.", warnSkills: "Please select at least one skill to continue, or press Skip.", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
+    tagline: "Hospitality Training Academy", examLbl: "Standards exam", profSum: "Achievements", modsDone: "Modules completed", skillsDone: "Skills completed", examBest: "Best standards exam score", prefDept: "Preferred department", prefSkills: "Preferred skills", none: "Not set", clrPrefs: "Clear preferences", clrAsk: "Clear your preferred department and skills? Your progress won't be affected.", backup: "Backup", backupNote: "Move your progress to another device with a backup file.", exportP: "Export progress", importP: "Import progress", impOk: "Progress imported.", impBad: "Invalid file.", impAsk: "Importing will replace your current progress. Continue?", lvlLbl: "Experience level", lvlPh: "Select your experience level", lvlReq: "Please select your experience level to continue.", warnDept: "Please select a department to continue, or press Skip.", warnSkills: "Please select at least one skill to continue, or press Skip.", start: "Start", cont: "Continue", skip: "Skip", namePh: "Enter your name",
     nameReq: "Please enter your name to continue.", hi: "Welcome,",
     onbDept: "Which department would you like to learn about?", onbSkills: "Select the skills you care about (multiple)",
     pDept: "Front Office Sub-departments", pSkills: "Soft Skills", pLux: "Luxury Standards",
