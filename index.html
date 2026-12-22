@@ -178,6 +178,13 @@ main.pat::before{position:fixed;z-index:-1;opacity:.2}
 .ic svg{filter:drop-shadow(0 2px 1px rgba(20,33,61,.4))}
 header,nav{background-image:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 48%,rgba(0,0,0,.16))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 0 14px rgba(0,0,0,.2)}
 header{position:relative;z-index:5}
+/* olive skills theme */
+body.olive header,body.olive nav{background-color:#295039;background-image:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.14),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 48%,rgba(0,0,0,.24))!important}
+body.olive h2,body.olive h3,body.olive .tt,body.olive .bk{color:#295039}
+.ic{color:#fff;background:radial-gradient(circle at 32% 24%,#6d9478 0%,#3d6a4b 32%,#295039 62%,#14301f 100%);border-color:#62866c #295039 #10281a #3d6248;box-shadow:0 8px 14px rgba(21,68,50,.42),inset 0 3px 5px rgba(255,255,255,.32),inset 0 -6px 10px rgba(0,0,0,.4)}
+.ic svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.sc::before{content:"";position:absolute;inset:0;border-radius:13px;pointer-events:none;background:url(./images/skills-pattern.png) center top/340px repeat;opacity:.24;-webkit-mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.22) 68%);mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.22) 68%)}
+.sc>.ic,.sc>.sn,.sc>button{position:relative}
 </style>
 </head>
 <body>
@@ -262,7 +269,8 @@ function chrome(){
   document.body.classList.toggle("nav",!f);
   const lx=LUXS.includes(S.screen);document.body.classList.toggle("lux",lx);
   const br=BURS.includes(S.screen);document.body.classList.toggle("bur",br);
-  document.querySelector('meta[name=theme-color]').content=lx?"#C9A45C":br?"#5E1326":"#14213D";
+  const ol=["skills-list","skill-view"].includes(S.screen);document.body.classList.toggle("olive",ol);
+  document.querySelector('meta[name=theme-color]').content=lx?"#C9A45C":br?"#5E1326":ol?"#295039":"#14213D";
   const hb=$("#home");hb.classList.toggle("static",f);hb.tabIndex=f?-1:0;
   app.classList.toggle("wide",S.screen==="dept-list");
   $("#tbar").hidden=!BARS.includes(S.screen);app.classList.toggle("pat",S.screen==="beyond-grid");
@@ -419,7 +427,7 @@ dash(){
   const sA=SKILLS.filter(s=>S.doneSkills[s.id]).length,sN=SKILLS.length;
   const lA=LUX.filter(x=>S.readLux[x.id]).length+(S.luxPassed?1:0),lN=LUX.length+1;
   const pD=pc(dA,dN),pS=pc(sA,sN),pL=pc(lA,lN),pT=Math.round((pD+pS+pL)/3);
-  const C={t:"#3E8E5A",d:"#3F6FA8",s:"#B8924A",l:"#5E1326"};
+  const C={t:"#5E1326",d:"#3F6FA8",s:"#295039",l:"#B8924A"};
   const pb=(n,p,c,big)=>`<div class="pb${big?" big":""}" dir="${dr}"><div class="tr"><i style="width:${p}%;background:${c}"></i></div><div class="lb"><span>${n}</span><b style="color:${c}">${p}%</b></div></div>`;
   const cb=(a,b,c)=>`<div class="bar"><i style="width:${pc(a,b)}%;background:${c}"></i></div>`;
   const items=a=>`<ul class="cl">${a.map(([n,d])=>`<li><span class="mk ${d?"y":""}">${d?"✓":""}</span><span>${n}</span></li>`).join("")}</ul>`;
