@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Well Hosted">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cairo:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#14213D;--gold:#B8924A;--ivory:#FAF7F2;--ink:#2B2B2B;--ok:#3B6E4C;--err:#A63A3A;--line:#E5DEC9;--sb:env(safe-area-inset-bottom,0px);--lg:48px}
 *{box-sizing:border-box}
@@ -185,12 +185,33 @@ body.olive h2,body.olive h3,body.olive .tt,body.olive .bk{color:#295039}
 .ic svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .sc::before{content:"";position:absolute;inset:0;border-radius:13px;pointer-events:none;background:url(./images/skills-pattern.png) center top/340px repeat;opacity:.24;-webkit-mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.22) 68%);mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.22) 68%)}
 .sc>.ic,.sc>.sn,.sc>button{position:relative}
+/* logo, font, streaks */
+.logo{width:calc(var(--lg)*.84);background:url(./icons/logo-mark.png?v=3) center/contain no-repeat;-webkit-mask:none;mask:none}
+body.lux .logo{background:linear-gradient(145deg,#4a66a3 0%,#14213D 38%,#2d4475 58%,#0a1226 100%);-webkit-mask:url(./icons/logo-mark.png?v=3) center/contain no-repeat;mask:url(./icons/logo-mark.png?v=3) center/contain no-repeat}
+header.slim{--lg:40px}
+.bname.serif{font-family:Cinzel,"Playfair Display",Georgia,serif}
+.bname{font-size:26px}
+@media(min-width:821px){.bname{font-size:42px}}
+.sc::before{background-size:220px;opacity:.38;-webkit-mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.25) 68%);mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.25) 68%)}
+.ic{border:0}
+header,nav,body.olive header,body.olive nav{background-image:none!important;box-shadow:none}
+header{overflow:hidden}
+#lang{flex:none}
+.gl{flex:1;min-width:0;align-self:stretch;margin:-20px 0;overflow:hidden;display:flex;justify-content:center;pointer-events:none}
+.gl::before{content:"";width:min(55%,74px);transform:skewX(-45deg);background:linear-gradient(90deg,rgba(255,255,255,.17) 0 45%,transparent 45% 68%,rgba(255,255,255,.1) 68% 84%,transparent 84%)}
+/* bigger logo, navy start circle */
+:root{--lg:60px}
+@media(min-width:821px){:root{--lg:92px}}
+header.slim{--lg:46px}
+.lgc{width:176px;height:176px;background:radial-gradient(circle at 34% 26%,#33497a 0%,#14213D 55%,#0a1226 100%);border:3px solid var(--gold);box-shadow:0 10px 24px rgba(20,33,61,.35)}
+.lgc img{width:78%;height:78%}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="20" y2="22"><stop offset="0" stop-color="#F6E3A6"/><stop offset=".5" stop-color="#C9A24F"/><stop offset="1" stop-color="#8E6B2C"/></linearGradient></defs></svg>
 <header>
   <div class="brand" id="home" role="button" tabindex="0" aria-label="Home"><i class="logo"></i><div class="bt"><div class="bname serif" id="bn"></div><i class="tl"></i><div class="tag" id="tg"></div></div></div>
+  <i class="gl" aria-hidden="true"></i>
   <button class="g" id="lang" type="button"></button>
 </header>
 <div id="tbar" hidden></div>
@@ -313,7 +334,7 @@ function quiz(){
 
 const R={
 start(){
-  app.innerHTML=`<div class="card" style="max-width:460px;margin:16px auto;text-align:center"><div class="lgc"><img src="./icons/logo-mark.png" alt=""></div><input id="nm" value="${esc(S.userName)}" placeholder="${t("namePh")}" maxlength="40">${S.nameError?`<div class="err">${t("nameReq")}</div>`:""}<select id="lv">${lvOpts()}</select>${S.levelError?`<div class="err">${t("lvlReq")}</div>`:""}<button type="button" id="go" style="width:100%;margin-top:8px">${t("start")}</button></div>`;
+  app.innerHTML=`<div class="card" style="max-width:460px;margin:16px auto;text-align:center"><div class="lgc"><img src="./icons/logo-mark.png?v=3" alt=""></div><input id="nm" value="${esc(S.userName)}" placeholder="${t("namePh")}" maxlength="40">${S.nameError?`<div class="err">${t("nameReq")}</div>`:""}<select id="lv">${lvOpts()}</select>${S.levelError?`<div class="err">${t("lvlReq")}</div>`:""}<button type="button" id="go" style="width:100%;margin-top:8px">${t("start")}</button></div>`;
   const nm=$("#nm");nm.onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
   on("#go",()=>{const v=nm.value.trim(),l=$("#lv").value;S.userName=v;S.level=l;S.nameError=!v;S.levelError=!l;if(!v||!l){save();render();return}go("welcome",{nameError:false,levelError:false})});
 },
