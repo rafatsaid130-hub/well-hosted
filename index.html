@@ -214,6 +214,31 @@ body.lux .bname.serif{background-image:linear-gradient(165deg,#0a1226 0%,#2d4475
 @media(min-width:821px){nav button{position:relative}nav button.on,body.lux nav button.on{box-shadow:none}nav button.on::after{content:"";position:absolute;bottom:0;left:50%;width:110px;height:4px;margin-left:-55px;border-radius:4px;background:currentColor}}
 @media(min-width:821px){nav{padding-top:2px;padding-bottom:calc(28px + var(--sb))}nav button{padding-top:0}}
 @media(min-width:821px){nav button.on,body.lux nav button.on{box-shadow:inset 0 -3px currentColor}nav button.on::after{display:none}}
+/* top menus */
+header{overflow:visible;z-index:30}
+#hr{display:flex;align-items:center;gap:14px;color:var(--gold);flex:none}
+body.lux #hr,body.lux #r2{color:var(--navy)}
+#lang,header .mb{background:none;border:0;color:inherit;padding:6px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600}
+#acct,#r2{display:none}
+.gl{justify-content:flex-start;margin:-10px 0}
+@media(min-width:821px){
+header{flex-wrap:wrap;row-gap:6px;padding-bottom:6px}header.slim{padding-bottom:4px}
+body.nav nav{display:none}body.nav main{padding-bottom:40px}
+#acct{display:block}
+#r2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex-basis:100%;color:var(--gold)}
+#r2:empty{display:none}
+.ms{display:flex;gap:18px}
+.de{display:flex;align-items:center}.de i{flex:1}.de b{width:1px;height:22px;background:currentColor;opacity:.6}
+#r2 .mb{font-size:16px;white-space:nowrap}#r2 .mb.cur{box-shadow:inset 0 -2px currentColor}
+.dd2{position:relative}
+.mn{position:absolute;top:100%;inset-inline-start:0;min-width:230px;max-height:65vh;overflow:auto;background:var(--ivory);border:1px solid var(--gold);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.25);padding:6px;z-index:40}
+.mn.end{inset-inline-start:auto;inset-inline-end:0}
+.mn:not([hidden]){display:grid}
+.mn.two{grid-template-columns:1fr 1fr;min-width:440px}.mn.two .all{grid-column:1/-1}
+.mn button{background:none;border:0;color:var(--navy);text-align:start;padding:8px 10px;min-height:36px;border-radius:6px;font-size:14px;cursor:pointer}
+.mn button:hover,.mn button:focus-visible{background:rgba(184,146,74,.18)}
+.mn .all{font-weight:700;border-bottom:1px solid var(--line)}.mn .off{opacity:.45}
+}
 </style>
 </head>
 <body>
@@ -221,7 +246,8 @@ body.lux .bname.serif{background-image:linear-gradient(165deg,#0a1226 0%,#2d4475
 <header>
   <div class="brand" id="home" role="button" tabindex="0" aria-label="Home"><i class="logo"></i><div class="bt"><div class="bname serif" id="bn"></div><i class="tl"></i><div class="tag" id="tg"></div></div></div>
   <i class="gl" aria-hidden="true"></i>
-  <button class="g" id="lang" type="button"></button>
+  <div id="hr"><button id="lang" type="button"></button><div class="dd2" id="acct"></div></div>
+  <div id="r2"></div>
 </header>
 <div id="tbar" hidden></div>
 <main id="app"></main>
@@ -255,6 +281,26 @@ addEventListener("popstate",e=>{
   hi=st.i;Object.assign(S,st.s);
   Q=null;tab=0;warn=false;note="";save();render();scrollTo(0,0);
 });
+const GLOBE='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>';
+const HT={ar:{fo:"المكتب الأمامي",sk:"المهارات",lx:"معايير الفخامة",all:"عرض الكل",refs:"المراجع",soon:"ستتم إضافة المراجع مع محتوى الكورسات."},en:{fo:"Front Office",sk:"Soft Skills",lx:"Luxury Standards",all:"View all",refs:"References",soon:"References will be added with the course content."}};
+const ht=k=>(HT[S.lang]||HT.en)[k];
+function topMenus(){
+  const f=FOOT.includes(S.screen),dr=L().dir;
+  $("#acct").innerHTML=f?"":`<button type="button" class="mb" aria-label="${t("navProfile")}" aria-expanded="false">${svg("user",26)}</button><div class="mn end" dir="${dr}" hidden><button type="button" data-m="profile">${t("navProfile")}</button><button type="button" data-m="about">${t("aboutLink")}</button><button type="button" data-m="refs">${ht("refs")}</button></div>`;
+  const locked=M.locksEnabled&&!S.luxPassed;
+  const menu=(label,all,items,c="")=>`<div class="dd2"><button type="button" class="mb" aria-expanded="false">${label} ▾</button><div class="mn ${c}" dir="${dr}" hidden><button type="button" class="all" data-m="${all}">${ht("all")}</button>${items}</div></div>`;
+  $("#r2").innerHTML=f?"":`<span></span><div class="ms">${menu(ht("fo"),"dept-list",DEPTS.map((d,i)=>`<button type="button" data-d="${i}">${tx(d.title)}</button>`).join(""))}${menu(ht("sk"),"skills-list",SKILLS.map(x=>`<button type="button" data-s="${x.id}">${tx(x.title)}</button>`).join(""),"two")}${menu(ht("lx"),"lux-grid",LUX.map(x=>`<button type="button" data-l="${x.id}">${tx(x.title)}</button>`).join("")+`<button type="button" data-b class="${locked?"off":""}">${locked?svg("lock",16):""} ${tx(BEY.title)}</button>`)}</div><div class="de"><i></i><b></b><i></i><button type="button" class="mb ${S.screen==="dash"?"cur":""}" data-m="dash">${t("navDash")}</button></div>`;
+}
+const closeMenus=()=>document.querySelectorAll("header .mn").forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute("aria-expanded","false")});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("header button");
+  if(!b||b.id==="lang"){closeMenus();return}
+  const d=b.dataset,m=b.nextElementSibling;
+  if(m){const open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute("aria-expanded",String(open));return}
+  closeMenus();
+  leave(()=>{if(d.m)go(d.m);else if(d.d!==undefined)openDept(+d.d);else if(d.s)go("skill-view",{skillId:d.s});else if(d.l)go("lux-view",{luxId:d.l});else if(d.b!==undefined){if(M.locksEnabled&&!S.luxPassed){go("lux-grid");note="adv";render()}else go("beyond-grid")}});
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 
 const I={
@@ -290,12 +336,12 @@ function fitTag(){
   if(!rtl){const ls=Math.max(0,(w-tw*z/100)/(g.textContent.length-1));g.style.letterSpacing=ls+"px";g.style.marginRight=-ls+"px"}
 }
 const lvOpts=()=>`<option value="" disabled ${S.level?"":"selected"}>${t("lvlPh")}</option>`+EXP.map(o=>`<option value="${o.id}" ${S.level===o.id?"selected":""}>${esc(tx(o.title))}</option>`).join("");
-const BURS=["beyond-grid","beyond-view"],LUXS=["lux-grid","lux-view"],FOOT=["start","welcome","onb-dept","onb-skills"],COURSE=["dept-view","skill-view","lux-view","beyond-view"],BARS=[...COURSE,"dept-list","skills-list","lux-grid","beyond-grid","about"];
+const BURS=["beyond-grid","beyond-view"],LUXS=["lux-grid","lux-view"],FOOT=["start","welcome","onb-dept","onb-skills"],COURSE=["dept-view","skill-view","lux-view","beyond-view"],BARS=[...COURSE,"dept-list","skills-list","lux-grid","beyond-grid","about","refs"];
 function chrome(){
   const l=L();document.documentElement.lang=l.code;document.documentElement.dir=l.dir;
   $("header").className=COURSE.includes(S.screen)?"slim":"";
   $("#bn").textContent=M.appName;$("#tg").textContent=t("tagline");
-  const lb=$("#lang");lb.hidden=LANGS.length<2;lb.textContent=LANGS[(LANGS.indexOf(l)+1)%LANGS.length].label;
+  const lb=$("#lang");lb.hidden=LANGS.length<2;{const nx=LANGS[(LANGS.indexOf(l)+1)%LANGS.length].label;lb.setAttribute("aria-label",nx);lb.title=nx;lb.innerHTML=GLOBE}
   const f=FOOT.includes(S.screen);
   $("#foot").hidden=!f;{const f2=M.footer[S.lang]||M.footer.en;$("#foot").innerHTML=`<span>${esc(f2.a)}</span><i class="sep"> | </i><span>${esc(f2.b)}</span>`}
   document.body.classList.toggle("nav",!f);
@@ -306,7 +352,8 @@ function chrome(){
   const hb=$("#home");hb.classList.toggle("static",f);hb.tabIndex=f?-1:0;
   app.classList.toggle("wide",S.screen==="dept-list");
   $("#tbar").hidden=!BARS.includes(S.screen);app.classList.toggle("pat",S.screen==="beyond-grid");
-  const cur=S.screen==="dash"?"dash":(S.screen==="profile"||S.screen==="about")?"profile":"home";
+  const cur=S.screen==="dash"?"dash":["profile","about","refs"].includes(S.screen)?"profile":"home";
+  topMenus();
   $("#nav").innerHTML=[["home","home","navHome"],["dash","dash","navDash"],["profile","user","navProfile"]].map(([k,i,n])=>`<button type="button" data-n="${k}" class="${k===cur?"on":""}">${svg(i)}<span>${t(n)}</span></button>`).join("");
 }
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)leave(()=>go(b.dataset.n))};
@@ -474,6 +521,10 @@ dash(){
   app.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>openDept(DEPTS.indexOf(rd)));
   app.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>go("skill-view",{skillId:b.dataset.rs}));
 },
+refs(){
+  setBar(ht("refs"),"",()=>go("profile"));
+  app.innerHTML=`<div class="card"><p class="mut">${ht("soon")}</p></div>`;
+},
 about(){
   setBar(t("aboutLink"),"",()=>go("profile"));
   const A=ABT;
@@ -489,9 +540,9 @@ profile(){
   <div class="card sp"><h3>${t("profSum")}</h3><div class="sts">${st("modsDone",`${mD} / ${mN}`)}${st("skillsDone",`${sD} / ${SKILLS.length}`)}${st("examBest",S.luxBest!=null?S.luxBest+"%":"—")}</div></div>
   <div class="card sp"><h3>${t("prefs")}</h3><p><b>${t("prefDept")}:</b> ${rd?esc(tx(rd.title)):t("none")}</p><p><b>${t("prefSkills")}:</b> ${rs.length?rs.map(s=>esc(tx(s.title))).join(sep):t("none")}</p><div class="row"><button type="button" class="s" id="cd">${t("chDept")}</button><button type="button" class="s" id="cs">${t("chSkills")}</button>${rd||rs.length?`<button type="button" class="s" id="cp">${t("clrPrefs")}</button>`:""}</div></div>
   <div class="card sp"><h3>${t("backup")}</h3><p class="mut">${t("backupNote")}</p><div class="row"><button type="button" class="s" id="ex">${t("exportP")}</button><button type="button" class="s" id="im">${t("importP")}</button></div><input type="file" id="fi" accept=".json,application/json" hidden><div id="bm"></div></div>
-  <div class="card sp" id="rz"><button type="button" class="s" id="rb">${t("reset")}</button></div><div class="ab"><p class="mut" dir="${L().dir}">${t("dataNote")}</p><button type="button" class="lnk" id="ab">${t("aboutLink")}</button></div>`;
+  <div class="card sp" id="rz"><button type="button" class="s" id="rb">${t("reset")}</button></div><div class="ab"><p class="mut" dir="${L().dir}">${t("dataNote")}</p><button type="button" class="lnk" id="ab">${t("aboutLink")}</button> <button type="button" class="lnk" id="rf">${ht("refs")}</button></div>`;
   on("#sv",()=>{const v=$("#nm").value.trim(),l=$("#lv").value;if(!v||!l)return;S.userName=v;S.level=l;save();render();$("#sv").textContent=t("saved")});
-  on("#ab",()=>go("about"));on("#cd",()=>go("onb-dept",{editing:true}));on("#cs",()=>go("onb-skills",{editing:true}));
+  on("#ab",()=>go("about"));on("#rf",()=>go("refs"));on("#cd",()=>go("onb-dept",{editing:true}));on("#cs",()=>go("onb-skills",{editing:true}));
   on("#cp",()=>{if(confirm(t("clrAsk"))){S.recDept="";S.recSkills=[];save();render()}});
   on("#ex",()=>{const b=new Blob([JSON.stringify({app:"well-hosted",v:1,data:S})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="well-hosted-progress.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
   on("#im",()=>$("#fi").click());
