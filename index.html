@@ -260,6 +260,32 @@ header.slim #r2{grid-area:1/3;align-self:center;margin:0}header.slim #hr{grid-ar
 @media(min-width:821px) and (max-width:1180px){:root{--lg:68px}header.slim{--lg:40px}.bname{font-size:30px}.ms{gap:9px}.de{gap:8px;margin-inline-start:8px}#r2 .mb{font-size:11px}header.slim .bname{font-size:16px}}
 @media(min-width:821px){#r2{margin-bottom:9px}.gl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}.gl::before{width:min(45%,180px);margin-inline-start:66px}header.slim #r2{margin:0}}
 @media(min-width:821px) and (max-width:1180px){#r2{margin-bottom:5px}header.slim #r2{margin:0}}
+/* search, icons, shine, dept pick */
+.bz stop{stop-color:#a8704a}.bz stop:nth-child(2){stop-color:#d8a86c}.bz stop:nth-child(3){stop-color:#fbe6b4}.bz stop:nth-child(4){stop-color:#c48d58}.bz stop:nth-child(5){stop-color:#e2b87c}
+body.lux .bz stop{stop-color:#0a1226}body.lux .bz stop:nth-child(3){stop-color:#4a66a3}body.lux .bz stop:nth-child(4){stop-color:#14213D}body.lux .bz stop:nth-child(5){stop-color:#2d4475}
+#srch{position:relative;z-index:15;display:flex;flex-direction:column;align-items:center;margin:0 auto 18px;max-width:420px}
+#srch .fld{position:relative;width:100%}
+#srch input{width:100%;background:transparent;border:0;border-radius:0;outline:0;text-align:center;font:inherit;padding:8px 4px 10px;color:var(--navy);border-bottom:2px solid;border-image:linear-gradient(90deg,transparent,#a8704a 12%,#f0d29a 50%,#a8704a 88%,transparent) 1;-webkit-appearance:none}
+#srch input:focus{border-bottom-width:3px;filter:brightness(1.05)}
+#srch .ph{position:absolute;inset:0;display:flex;gap:8px;align-items:center;justify-content:center;color:#8a8478;pointer-events:none}
+#srch input:focus+.ph,#srch input:not(:placeholder-shown)+.ph{display:none}
+#srch .res{position:absolute;top:100%;inset-inline:0;background:#fff;border:1px solid var(--gold);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.18);padding:4px;max-height:60vh;overflow:auto}
+#srch .res[hidden],#srch .all[hidden]{display:none}
+#srch .res button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;border-radius:6px;padding:8px;text-align:start;cursor:pointer;color:var(--navy)}
+#srch .res button:hover,#srch .res button:focus-visible{background:rgba(184,146,74,.16)}
+#srch .res b{display:block;font-size:14px}#srch .res small{display:block;opacity:.6;font-size:12px}
+#srch .res em{font-style:normal;font-size:11px;white-space:nowrap;color:var(--c);border:1px solid var(--c);border-radius:20px;padding:2px 8px}
+#srch .res p{margin:10px;text-align:center}
+#srch .all{margin-top:8px;background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer}
+#srch .lens{display:none}
+@media(max-width:820px){#srch{max-width:none;margin:0 0 12px}#srch .lens{display:flex;align-self:flex-end;background:none;border:0;padding:6px;color:#9a6a42;cursor:pointer}#srch .fld{display:none}#srch.open .fld{display:block}}
+@media(min-width:821px){
+.gl::before{width:min(62%,270px);margin-inline-start:max(40px,24%);background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.15) 17%,rgba(0,0,0,.24) 50%,rgba(255,255,255,.12) 82%,transparent 100%)}
+body.lux .gl::before{background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.3) 17%,rgba(110,75,20,.22) 50%,rgba(255,255,255,.24) 82%,transparent 100%)}
+.pick.dp{max-width:none;width:100%}.pick.dp .pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:14px}
+.pick.dp .pg>button{min-height:140px;margin:0;justify-content:center;text-align:center}
+.pick.dp .acts{max-width:440px;margin-inline:auto}
+}
 </style>
 </head>
 <body>
@@ -302,12 +328,13 @@ addEventListener("popstate",e=>{
   hi=st.i;Object.assign(S,st.s);
   Q=null;tab=0;warn=false;note="";save();render();scrollTo(0,0);
 });
-const GLOBE='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>';
+const bz=(id,d)=>`<svg class="bz" viewBox="0 0 24 24" width="29" height="29" fill="none" stroke="url(#${id})" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22"><stop offset="0"/><stop offset=".25"/><stop offset=".48"/><stop offset=".68"/><stop offset="1"/></linearGradient></defs>${d}</svg>`;
+const GLOBE=bz("b1",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>');
 const HT={ar:{fo:"المكتب الأمامي",sk:"المهارات",lx:"معايير الفخامة",all:"عرض الكل",refs:"المراجع",soon:"ستتم إضافة المراجع مع محتوى الكورسات."},en:{fo:"Front Office",sk:"Soft Skills",lx:"Luxury Standards",all:"View all",refs:"References",soon:"References will be added with the course content."}};
 const ht=k=>(HT[S.lang]||HT.en)[k];
 function topMenus(){
   const f=FOOT.includes(S.screen),dr=L().dir;
-  $("#acct").innerHTML=f?"":`<button type="button" class="mb" aria-label="${t("navProfile")}" aria-expanded="false">${svg("user",26)}</button><div class="mn end" dir="${dr}" hidden><button type="button" data-m="profile">${t("navProfile")}</button><button type="button" data-m="about">${t("aboutLink")}</button><button type="button" data-m="refs">${ht("refs")}</button></div>`;
+  $("#acct").innerHTML=f?"":`<button type="button" class="mb" aria-label="${t("navProfile")}" aria-expanded="false">${bz("b2",'<circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7"/>')}</button><div class="mn end" dir="${dr}" hidden><button type="button" data-m="profile">${t("navProfile")}</button><button type="button" data-m="about">${t("aboutLink")}</button><button type="button" data-m="refs">${ht("refs")}</button></div>`;
   const locked=M.locksEnabled&&!S.luxPassed;
   const menu=(label,all,items,c="")=>`<div class="dd2"><button type="button" class="mb" aria-expanded="false">${label} ▾</button><div class="mn ${c}" dir="${dr}" hidden><button type="button" class="all" data-m="${all}">${ht("all")}</button>${items}</div></div>`;
   $("#r2").innerHTML=f?"":`<span></span><div class="ms">${menu(ht("fo"),"dept-list",DEPTS.map((d,i)=>`<button type="button" data-d="${i}">${tx(d.title)}</button>`).join(""))}${menu(ht("sk"),"skills-list",SKILLS.map(x=>`<button type="button" data-s="${x.id}">${tx(x.title)}</button>`).join(""),"two")}${menu(ht("lx"),"lux-grid",LUX.map(x=>`<button type="button" data-l="${x.id}">${tx(x.title)}</button>`).join("")+`<button type="button" data-b class="${locked?"off":""}">${locked?svg("lock",16):""} ${tx(BEY.title)}</button>`)}</div><div class="de"><i></i><b></b><i></i><button type="button" class="mb ${S.screen==="dash"?"cur":""}" data-m="dash">${t("navDash")}</button></div>`;
@@ -322,6 +349,55 @@ document.addEventListener("click",e=>{
   leave(()=>{if(d.m)go(d.m);else if(d.d!==undefined)openDept(+d.d);else if(d.s)go("skill-view",{skillId:d.s});else if(d.l)go("lux-view",{luxId:d.l});else if(d.b!==undefined){if(M.locksEnabled&&!S.luxPassed){go("lux-grid");note="adv";render()}else go("beyond-grid")}});
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
+/* search */
+const SP=["home","dept-list","skills-list","lux-grid","beyond-grid"],CARDS={"dept-list":[".dc","i"],"skills-list":[".sc","id"],"lux-grid":[".lc","id"],"beyond-grid":[".bc","id"]};
+const ST={ar:{ph:"بحث",all:"عرض الكل",no:"لا توجد نتائج",x:"ما بعد الفخامة"},en:{ph:"Search",all:"View all",no:"No results",x:"Beyond Luxury"}};
+const norm=v=>String(v||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+let sx,sqv="",pick=null,lastScr="";
+const index=()=>{const sec=(k,d)=>({ar:HT.ar[k]||d,en:HT.en[k]||d});const mk=(page,id,o,c,k,extra)=>({page,id:String(id),t:o.title,c,sec:k,hay:norm([o.title.ar,o.title.en,extra&&extra.ar,extra&&extra.en].join(" "))});
+  return[...DEPTS.map((d,i)=>mk("dept-list",i,d,"#3F6FA8","fo")),...SKILLS.map(x=>mk("skills-list",x.id,x,"#295039","sk")),...LUX.map(x=>mk("lux-grid",x.id,x,"#B8924A","lx",x.desc)),...BEY.items.map(x=>mk("beyond-grid",x.id,x,"#5E1326","bey"))]};
+const find=q=>{const w=norm(q).split(/\s+/).filter(Boolean);return w.length?index().filter(r=>w.every(k=>r.hay.includes(k))):[]};
+function filterCards(){
+  const c=CARDS[S.screen],els=c?[...app.querySelectorAll(c[0])]:[];
+  let ids=null;
+  if(pick&&pick.page===S.screen)ids=[pick.id];
+  else if(c&&sqv.trim()){const r=find(sqv),h=r.filter(x=>x.page===S.screen).map(x=>x.id);if(h.length||!r.length)ids=h}
+  els.forEach(e=>e.style.display=!ids||ids.includes(e.dataset[c[1]])?"":"none");
+  app.querySelectorAll(".xw").forEach(e=>e.style.display=ids?"none":"");
+  if(sx)sx.querySelector(".all").hidden=!ids;
+}
+function choose(r){
+  const lk=r.page==="beyond-grid"&&M.locksEnabled&&!S.luxPassed;
+  sqv="";sx.querySelector("input").value="";sx.querySelector(".res").hidden=true;sx.classList.remove("open");pick=null;
+  leave(()=>{if(lk){go("lux-grid");note="adv";render();return}pick=r;lastScr=r.page;if(S.screen===r.page)filterCards();else go(r.page)});
+}
+function suggest(){
+  const box=sx.querySelector(".res"),r=find(sqv).slice(0,8),l=ST[S.lang]||ST.en,o=S.lang==="ar"?"en":"ar";
+  box.hidden=!sqv.trim();
+  box.innerHTML=r.length?r.map((x,i)=>`<button type="button" data-r="${i}"><span><b>${x.page==="beyond-grid"&&M.locksEnabled&&!S.luxPassed?svg("lock",14)+" ":""}${tx(x.t)}</b><small dir="auto">${x.t[o]||""}</small></span><em style="--c:${x.c}">${x.sec==="bey"?l.x:ht(x.sec)}</em></button>`).join(""):`<p>${l.no}</p>`;
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>choose(r[+b.dataset.r]));
+}
+function searchUI(){
+  if(S.screen!==lastScr){lastScr=S.screen;sqv="";pick=null;if(sx){sx.querySelector("input").value="";sx.classList.remove("open")}}
+  if(!SP.includes(S.screen)||Q){sx&&sx.remove();return}
+  if(!sx){
+    sx=document.createElement("div");sx.id="srch";
+    sx.innerHTML=`<button type="button" class="lens">${`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`}</button><div class="fld"><input type="search" autocomplete="off" placeholder=" "><span class="ph"></span><div class="res" hidden></div></div><button type="button" class="all" hidden></button>`;
+    const i=sx.querySelector("input");
+    i.oninput=()=>{sqv=i.value;pick=null;suggest();filterCards()};
+    i.onfocus=()=>{if(sqv.trim())suggest()};
+    i.onkeydown=e=>{if(e.key==="Escape"){sx.querySelector(".res").hidden=true}else if(e.key==="Enter"){const r=find(sqv)[0];if(r)choose(r)}};
+    sx.querySelector(".lens").onclick=()=>{sx.classList.toggle("open");if(sx.classList.contains("open"))i.focus()};
+    sx.querySelector(".all").onclick=()=>{sqv="";pick=null;i.value="";sx.querySelector(".res").hidden=true;filterCards()};
+    document.addEventListener("click",e=>{if(sx&&!e.target.closest("#srch"))sx.querySelector(".res").hidden=true});
+  }
+  const l=ST[S.lang]||ST.en;sx.dir=L().dir;
+  sx.querySelector("input").setAttribute("aria-label",l.ph);sx.querySelector(".lens").setAttribute("aria-label",l.ph);
+  sx.querySelector(".ph").innerHTML=`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>${l.ph}`;
+  sx.querySelector(".all").textContent=l.all;
+  if(app.firstChild!==sx)app.prepend(sx);
+  filterCards();
+}
 const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 
 const I={
@@ -424,7 +500,7 @@ welcome(){
 },
 "onb-dept"(){
   const dr=L().dir;
-  app.innerHTML=`<div class="card"><h2>${t("onbDept")}</h2><div class="pick"><div class="pg">${DEPTS.map(d=>`<button type="button" dir="${dr}" class="s ${S.recDept===d.id?"sel":""}" data-id="${d.id}">${tx(d.title)}</button>`).join("")}</div><div class="acts"><button type="button" dir="${dr}" class="s" id="sk">${t("skip")}</button><button type="button" dir="${dr}" id="nx">${t("cont")}</button></div>${warn?`<div class="err" style="text-align:center">${t("warnDept")}</div>`:""}</div></div>`;
+  app.innerHTML=`<div class="card"><h2>${t("onbDept")}</h2><div class="pick dp"><div class="pg">${DEPTS.map(d=>`<button type="button" dir="${dr}" class="s ${S.recDept===d.id?"sel":""}" data-id="${d.id}">${tx(d.title)}</button>`).join("")}</div><div class="acts"><button type="button" dir="${dr}" class="s" id="sk">${t("skip")}</button><button type="button" dir="${dr}" id="nx">${t("cont")}</button></div>${warn?`<div class="err" style="text-align:center">${t("warnDept")}</div>`:""}</div></div>`;
   app.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{S.recDept=S.recDept===b.dataset.id?"":b.dataset.id;warn=false;save();render()});
   on("#sk",()=>go("onb-skills"));
   on("#nx",()=>{if(!S.recDept){warn=true;render();return}go("onb-skills")});
@@ -583,7 +659,7 @@ profile(){
 }
 };
 
-function render(){
+function render(){queueMicrotask(searchUI);
   if(S.screen!=="start"&&(!S.userName||!S.level))S.screen="start";
   chrome();(R[S.screen]||R.home)();fitTag();hset(false);
 }
