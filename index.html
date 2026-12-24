@@ -239,6 +239,27 @@ body.nav nav{display:none}body.nav main{padding-bottom:40px}
 .mn button:hover,.mn button:focus-visible{background:rgba(184,146,74,.18)}
 .mn .all{font-weight:700;border-bottom:1px solid var(--line)}.mn .off{opacity:.45}
 }
+/* one-row header */
+@media(min-width:821px){
+header,header.slim{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:0}
+header{padding-bottom:calc(18px)}header.slim{padding-bottom:6px}
+.brand{grid-area:1/1/3/2}
+.gl{grid-area:1/2/3/3;margin:-18px 0;padding-inline-start:12px;justify-content:flex-start}
+#hr{grid-area:1/3;justify-self:end;align-self:start}
+#r2{grid-area:2/3;justify-self:end;align-self:end;display:flex;margin-bottom:5px}
+.ms{gap:14px}.de{gap:12px;margin-inline-start:12px}.de i{display:none}.de b{height:16px}
+#r2,body.lux #r2{color:#fff}
+#r2 .mb{font-family:Cinzel,Cairo,serif;font-size:13px;font-weight:700;min-height:24px;padding:0;line-height:1.6;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#r2 .mb:hover,#r2 .mb[aria-expanded=true]{color:#E3B77A}
+body.lux #r2{color:var(--navy)}body.lux #r2 .mb{text-shadow:none}body.lux #r2 .mb:hover,body.lux #r2 .mb[aria-expanded=true]{color:#2d4475;box-shadow:inset 0 -2px currentColor}
+.mn{inset-inline-start:auto;inset-inline-end:0}
+header.slim{grid-template-columns:auto 1fr auto auto;grid-template-rows:auto;align-items:center}
+header.slim .brand{grid-area:1/1}header.slim .gl{grid-area:1/2;align-self:stretch;margin:-6px 0}
+header.slim #r2{grid-area:1/3;align-self:center;margin:0}header.slim #hr{grid-area:1/4;align-self:center}
+}
+@media(min-width:821px) and (max-width:1180px){:root{--lg:68px}header.slim{--lg:40px}.bname{font-size:30px}.ms{gap:9px}.de{gap:8px;margin-inline-start:8px}#r2 .mb{font-size:11px}header.slim .bname{font-size:16px}}
+@media(min-width:821px){#r2{margin-bottom:9px}.gl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}.gl::before{width:min(45%,180px);margin-inline-start:66px}header.slim #r2{margin:0}}
+@media(min-width:821px) and (max-width:1180px){#r2{margin-bottom:5px}header.slim #r2{margin:0}}
 </style>
 </head>
 <body>
@@ -295,7 +316,7 @@ const closeMenus=()=>document.querySelectorAll("header .mn").forEach(m=>{m.hidde
 document.addEventListener("click",e=>{
   const b=e.target.closest("header button");
   if(!b||b.id==="lang"){closeMenus();return}
-  const d=b.dataset,m=b.nextElementSibling;
+  const d=b.dataset,m=b.classList.contains("mb")&&b.nextElementSibling;
   if(m){const open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute("aria-expanded",String(open));return}
   closeMenus();
   leave(()=>{if(d.m)go(d.m);else if(d.d!==undefined)openDept(+d.d);else if(d.s)go("skill-view",{skillId:d.s});else if(d.l)go("lux-view",{luxId:d.l});else if(d.b!==undefined){if(M.locksEnabled&&!S.luxPassed){go("lux-grid");note="adv";render()}else go("beyond-grid")}});
