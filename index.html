@@ -84,7 +84,15 @@ html[dir=ltr] .unit h4,html[dir=ltr] .unit h5{font-family:Poppins,Inter,sans-ser
 .sit details p,.lad p{margin:6px 0 0}
 .ch.ok[open]{border-color:var(--ok)}.ch.ok[open] p{color:var(--ok)}.ch.no[open]{border-color:var(--err)}.ch.no[open] p{color:var(--err)}
 .lad summary{font-weight:700;color:var(--navy)}
-.flip{min-height:100px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:12px 0}
+.card.flip{display:grid;padding:0;background:none;border:0;box-shadow:none;cursor:pointer;text-align:center;perspective:900px;min-height:140px}
+.fi{display:grid;transform-style:preserve-3d;transition:transform .6s}.flip.on .fi{transform:rotateY(180deg)}
+.ff,.fb{grid-area:1/1;display:flex;align-items:center;justify-content:center;padding:18px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px rgba(20,33,61,.18)}
+.ff{background:var(--navy);color:#fff;font-weight:700;font-size:18px;border-bottom:4px solid var(--gold)}
+.fb{background:#F3ECDC;color:var(--ink);transform:rotateY(180deg);border-bottom:4px solid var(--gold);font-size:15px;line-height:1.7}
+.term{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fff;box-shadow:0 3px 10px rgba(20,33,61,.05)}
+.term b{display:block;color:var(--navy);font-size:17px;line-height:1.6}html[dir=rtl] .term bdi{display:block;text-align:right}.term p{margin:4px 0 0}
+.stabs .pane{background:#F3ECDC;border-radius:12px;padding:14px 16px;margin:0}
 .opt{display:block;width:100%;margin:8px 0;text-align:start;background:#fff}
 .opt:disabled{opacity:1}.opt.ok{background:#e6f0e9;border-color:var(--ok)}.opt.no{background:#f6e4e4;border-color:var(--err)}
 footer{text-align:center;padding:16px;font-size:13px;color:#555;border-top:1px solid var(--line)}
@@ -628,7 +636,8 @@ home(){
   $(".shade").onclick=()=>{side=false;render()};
   app.querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>jump(+e.dataset.s));
   app.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>{tab=+e.dataset.t;render()});
-  app.querySelectorAll(".flip").forEach(e=>e.onclick=()=>{const o=e.dataset.s==="1";e.dataset.s=o?"0":"1";e.innerHTML=o?e.dataset.f:e.dataset.b});
+  app.querySelectorAll(".flip").forEach(e=>{e.innerHTML=`<span class="fi"><span class="ff">${esc(e.dataset.f)}</span><span class="fb">${esc(e.dataset.b)}</span></span>`;e.tabIndex=0;e.setAttribute("role","button");e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();e.onclick()}}});
+  app.querySelectorAll(".stabs").forEach(w=>{const bs=w.querySelectorAll("[data-st]"),ps=w.querySelectorAll(".pane");bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((o,j)=>o.classList.toggle("s",j!==i));ps.forEach((p,j)=>p.hidden=j!==i)})});
   on("#nxt",next);
   on("#qz",()=>startQuiz(m.quiz.questions,()=>{S.doneMods[m.id]=true;jump(cur+1)},m.quiz.passThreshold));
   on("#sx",()=>{
