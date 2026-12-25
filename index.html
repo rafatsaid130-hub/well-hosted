@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Well Hosted">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cairo:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cairo:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Questrial&family=Poppins:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#14213D;--gold:#B8924A;--ivory:#FAF7F2;--ink:#2B2B2B;--ok:#3B6E4C;--err:#A63A3A;--line:#E5DEC9;--sb:env(safe-area-inset-bottom,0px);--lg:48px}
 *{box-sizing:border-box}
@@ -63,6 +63,15 @@ input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--lin
 .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--gold)}
 .tabs,.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .body{line-height:1.9}
+.unit{font-family:Tajawal,Cairo,Tahoma,sans-serif}html[dir=ltr] .unit{font-family:Questrial,Inter,system-ui,sans-serif}
+.unit h4,.unit h5{color:var(--navy);line-height:1.5}.unit h4{font-size:20px;margin:30px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}.unit h5{font-size:16px;margin:18px 0 6px}
+html[dir=ltr] .unit h4,html[dir=ltr] .unit h5{font-family:Poppins,Inter,sans-serif}
+.unit .simg{display:block;width:100%;border-radius:12px;margin:18px 0}
+.sit{background:#F3ECDC;border-radius:12px;padding:4px 16px 14px;margin:12px 0}
+.sit details,.lad{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.sit details p,.lad p{margin:6px 0 0}
+.ch.ok[open]{border-color:var(--ok)}.ch.ok[open] p{color:var(--ok)}.ch.no[open]{border-color:var(--err)}.ch.no[open] p{color:var(--err)}
+.lad summary{font-weight:700;color:var(--navy)}
 .flip{min-height:100px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
 .opt{display:block;width:100%;margin:8px 0;text-align:start;background:#fff}
 .opt:disabled{opacity:1}.opt.ok{background:#e6f0e9;border-color:var(--ok)}.opt.no{background:#f6e4e4;border-color:var(--err)}
@@ -421,7 +430,7 @@ const totN=()=>modsAll().length+SKILLS.length+LUX.length;
 const bar=(a,b)=>`<div class="bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const firstOpen=d=>{const i=d.modules.findIndex(m=>!S.doneMods[m.id]);return i<0?0:i};
-const openDept=(i,m)=>go("dept-view",{deptIndex:i,moduleIndex:m??firstOpen(DEPTS[i]),view:"module"});
+const openDept=(i,m)=>go("dept-view",{deptIndex:i,moduleIndex:m??firstOpen(DEPTS[i]),view:m==null&&DEPTS[i].intro&&!doneIn(DEPTS[i])?"intro":"module"});
 const doneIn=d=>d.modules.filter(m=>S.doneMods[m.id]).length;
 
 function fitTag(){
@@ -566,10 +575,12 @@ home(){
   const un=i=>i===0||S.doneMods[d.modules[i-1].id],allDone=d.modules.every(x=>S.doneMods[x.id]);
   if(S.view==="module"){S.last={k:"dept",d:S.deptIndex,m:S.moduleIndex};save()}
   if(Q){setBar(tx(d.title),"",()=>{Q=null;render()});return quiz()}
-  setBar(tx(d.title),S.view==="module"?tx(m.title):t(S.view==="recap"?"recap":"final"),()=>go("dept-list"));
+  setBar(tx(d.title),S.view==="module"?tx(m.title):S.view==="intro"?"":t(S.view==="recap"?"recap":"final"),()=>go("dept-list"));
   const dots=`<div class="dots">${d.modules.map((x,i)=>`<button type="button" class="dot ${S.doneMods[x.id]?"done":""} ${S.view==="module"&&i===S.moduleIndex?"on":""}" data-d="${i}" ${un(i)?"":"disabled"} aria-label="${esc(tx(x.title))}"></button>`).join("")}</div>`;
   let b;
-  if(S.view==="module"){
+  if(S.view==="intro"){
+    b=`<div class="body">${tx(d.intro)}</div><button type="button" id="sm" style="width:100%">${S.lang==="ar"?"ابدأ الوحدة 1":"Start Module 1"}</button>`;
+  }else if(S.view==="module"){
     b=`<h3>${tx(m.title)}</h3><div class="body">${tx(m.explanation)||`<p class="mut">${t("soon")}</p>`}</div>`
      +(m.tabs.length?`<div class="tabs">${m.tabs.map((x,i)=>`<button type="button" class="${i===tab?"":"s"}" data-t="${i}">${tx(x.title)}</button>`).join("")}</div><div class="body">${tx(m.tabs[tab]?.body)}</div>`:"")
      +(m.flipCards.length?`<div class="g2 sp">${m.flipCards.map(c=>`<div class="card flip" data-f="${esc(tx(c.front))}" data-b="${esc(tx(c.back))}">${tx(c.front)}</div>`).join("")}</div>`:"")
@@ -577,7 +588,8 @@ home(){
   }else if(S.view==="recap"){
     b=`<h3>${t("recap")}</h3><div class="body">${tx(d.recap)||`<p class="mut">${t("soon")}</p>`}</div><button type="button" id="fx">${t("final")}</button>`;
   }else b=`<h3>${t("final")}</h3><p>${t("finalInfo")}</p><button type="button" id="sx">${t("startExam")}</button>`;
-  app.innerHTML=`<div class="card">${dots}${b}</div>`;
+  app.innerHTML=`<div class="card">${S.view==="intro"?"":dots}${b}</div>`;
+  on("#sm",()=>{S.view="module";S.moduleIndex=0;save();render();scrollTo(0,0)});
   app.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{S.moduleIndex=+x.dataset.d;S.view="module";tab=0;save();render()});
   app.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=+x.dataset.t;render()});
   app.querySelectorAll(".flip").forEach(e=>e.onclick=()=>{const o=e.dataset.s==="1";e.dataset.s=o?"0":"1";e.innerHTML=o?e.dataset.f:e.dataset.b});
