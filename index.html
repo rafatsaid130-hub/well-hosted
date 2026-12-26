@@ -64,8 +64,11 @@ input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--lin
 .tabs,.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .body{line-height:1.9}
 button.opt.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
-#ltab{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));z-index:50;background:var(--navy);color:var(--gold);border:1px solid var(--gold);padding:8px 10px;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center}
-#ltab[hidden]{display:none}#ltab.l{left:0;border-left:0;border-radius:0 12px 12px 0}#ltab.r{right:0;border-right:0;border-radius:12px 0 0 12px}
+#ltab{position:fixed;top:25vh;right:0;z-index:50;color:var(--gold);border:1px solid var(--gold);border-right:0;border-radius:14px 0 0 14px;padding:9px 11px 9px 13px;min-height:46px;min-width:48px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.3);background-color:var(--navy);transform:translateX(110%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.3,1.2),visibility 0s .45s}
+#ltab.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.3,1.2)}
+#ltab svg{width:26px;height:26px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+body.lux #ltab{color:var(--navy);border-color:var(--navy)}
+@media(prefers-reduced-motion:reduce){#ltab,#ltab.on{transition:none}}
 body:has(.crsw.open) #ltab{display:none}
 main.crs{max-width:1100px}
 .crsw{display:flex;gap:18px;align-items:flex-start}.cmain{flex:1;min-width:0}
@@ -319,7 +322,10 @@ body.lux .gl::before{background:linear-gradient(90deg,transparent 0,rgba(255,255
 .pick.dp .pg>button{min-height:140px;margin:0;justify-content:center;text-align:center}
 .pick.dp .acts{max-width:440px;margin-inline:auto}
 }
-@media(min-width:821px){main.crs{max-width:none;margin:0;padding-left:0;padding-top:0}main.crs .crsw:not(.off) .side{width:330px;border-radius:0 0 14px 0;border-left:0;border-top:0;top:0;max-height:calc(100dvh - 90px)}main.crs .cmain{max-width:1150px;margin:16px auto 0}main.crs .crsw.off{padding-left:16px}footer{padding-bottom:40px}}
+@media(min-width:821px){main.crs{max-width:none;margin:0;padding-left:0;padding-top:0}main.crs .crsw:not(.off) .side{width:330px;border-radius:0 0 14px 0;border-left:0;border-top:0;top:0;max-height:calc(100dvh - 90px)}main.crs .cmain{max-width:1150px;margin:16px auto 0}main.crs .crsw.off{padding-left:16px}}
+footer{padding:6px 16px;line-height:1.45;margin:0}
+header .tag{font-family:Cinzel,Cairo,serif;font-weight:700;opacity:1;color:#fff}body.lux header .tag{color:var(--navy)}header.slim .tag{display:none}
+main:has(>#srch){padding-top:8px}
 </style>
 </head>
 <body>
@@ -483,7 +489,7 @@ const BURS=["beyond-grid","beyond-view"],LUXS=["lux-grid","lux-view"],FOOT=["sta
 function chrome(){
   const l=L();document.documentElement.lang=l.code;document.documentElement.dir=l.dir;
   $("header").className=COURSE.includes(S.screen)?"slim":"";
-  $("#bn").textContent=M.appName;$("#tg").textContent=t("tagline");
+  $("#bn").textContent=M.appName;$("#tg").textContent=t("tagline");fitTag();
   const lb=$("#lang");lb.hidden=LANGS.length<2;{const nx=LANGS[(LANGS.indexOf(l)+1)%LANGS.length].label;lb.setAttribute("aria-label",nx);lb.title=nx;lb.innerHTML=GLOBE}
   const f=FOOT.includes(S.screen);
   $("#foot").hidden=!f;{const f2=M.footer[S.lang]||M.footer.en;$("#foot").innerHTML=`<span>${esc(f2.a)}</span><i class="sep"> | </i><span>${esc(f2.b)}</span>`}
@@ -502,8 +508,8 @@ function chrome(){
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)leave(()=>go(b.dataset.n))};
 $("#home").onclick=()=>{if(!FOOT.includes(S.screen))leave(()=>go("home"))};
 $("#home").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#home").click()}};
-{const lt=document.createElement("button");lt.id="ltab";lt.type="button";lt.hidden=true;document.body.appendChild(lt);
- const upd=()=>{const b=$("#lang"),h=$("header"),show=!b.hidden&&innerWidth<=820&&scrollY>h.offsetTop+h.offsetHeight;lt.hidden=!show;if(!show)return;const r=b.getBoundingClientRect();lt.className=r.left+r.width/2<innerWidth/2?"l":"r";lt.innerHTML=b.innerHTML;lt.setAttribute("aria-label",b.title)};
+{const lt=document.createElement("button");lt.id="ltab";lt.type="button";lt.tabIndex=-1;document.body.appendChild(lt);
+ const upd=()=>{const b=$("#lang"),h=$("header"),show=!b.hidden&&innerWidth<=820&&scrollY>h.offsetTop+h.offsetHeight;if(show){lt.innerHTML=b.innerHTML;lt.style.backgroundColor=getComputedStyle(h).backgroundColor;lt.setAttribute("aria-label",b.title)}lt.classList.toggle("on",show);lt.tabIndex=show?0:-1};
  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
  lt.onclick=()=>{const k=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);$("#lang").click();scrollTo(0,k*(document.documentElement.scrollHeight-innerHeight));upd()}}
 $("#lang").onclick=()=>{S.lang=LANGS[(LANGS.indexOf(L())+1)%LANGS.length].code;save();render()};
