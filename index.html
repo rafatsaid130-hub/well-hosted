@@ -359,6 +359,7 @@ main button[style*="var(--err)"]{background-image:none}
 .qbox{background:#F3ECDC;border-radius:12px;padding:14px 16px;margin:12px 0;display:flex;gap:12px;line-height:1.7}
 .qbox>i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--th);color:#fff;font:700 14px/30px sans-serif;text-align:center}.qbox p{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){.ring .v,.medal,.tick,.cf,.leaf{animation:none}.ring .v{stroke-dashoffset:var(--o)}.tick{stroke-dashoffset:0}}
+@media(max-width:820px){nav{direction:ltr}nav button{unicode-bidi:plaintext}}
 </style>
 </head>
 <body>
@@ -543,7 +544,7 @@ $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)leave(()=>go(b.dat
 $("#home").onclick=()=>{if(!FOOT.includes(S.screen))leave(()=>go("home"))};
 $("#home").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#home").click()}};
 {const lt=document.createElement("button");lt.id="ltab";lt.type="button";lt.tabIndex=-1;document.body.appendChild(lt);
- const upd=()=>{const b=$("#lang"),h=$("header"),show=!b.hidden&&innerWidth<=820&&scrollY>h.offsetTop+h.offsetHeight;if(show){lt.innerHTML=b.innerHTML;lt.style.backgroundColor=getComputedStyle(h).backgroundColor;lt.setAttribute("aria-label",b.title)}lt.classList.toggle("on",show);lt.tabIndex=show?0:-1};
+ const upd=()=>{const b=$("#lang"),h=$("header"),show=!b.hidden&&["dept-view","skill-view","lux-view","beyond-view"].includes(S.screen)&&innerWidth<=820&&scrollY>h.offsetTop+h.offsetHeight;if(show){lt.innerHTML=b.innerHTML;lt.style.backgroundColor=getComputedStyle(h).backgroundColor;lt.setAttribute("aria-label",b.title)}lt.classList.toggle("on",show);lt.tabIndex=show?0:-1};
  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
  lt.onclick=()=>{const k=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);$("#lang").click();scrollTo(0,k*(document.documentElement.scrollHeight-innerHeight));upd()}}
 $("#lang").onclick=()=>{S.lang=LANGS[(LANGS.indexOf(L())+1)%LANGS.length].code;save();render()};
