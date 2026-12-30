@@ -360,6 +360,51 @@ main button[style*="var(--err)"]{background-image:none}
 .qbox>i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--th);color:#fff;font:700 14px/30px sans-serif;text-align:center}.qbox p{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){.ring .v,.medal,.tick,.cf,.leaf{animation:none}.ring .v{stroke-dashoffset:var(--o)}.tick{stroke-dashoffset:0}}
 @media(max-width:820px){nav{direction:ltr}nav button{unicode-bidi:plaintext}}
+
+/* ===== معايير الفخامة: تنسيق خاص ===== */
+body.lux button.tl{background:#fff;height:auto;width:100%;min-width:0;color:#14213D}body.lux button.tl.on{background:#F3ECDC;color:#14213D}
+.lx{--n:#14213D;--g:#B8924A;--iv:#F8F1E1;line-height:1.9;counter-reset:none}
+.lx.unit h4,.lx.unit h5{color:var(--n);border:0;padding:0}
+.lx-hero{position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0,#2d4475,#14213D 55%,#0a1226);color:#F3DE9E;border-radius:18px;padding:30px 20px 24px;box-shadow:inset 0 0 0 6px #14213D,inset 0 0 0 7px var(--g),inset 0 0 0 11px #14213D,inset 0 0 0 12px rgba(184,146,74,.45),0 12px 28px rgba(20,33,61,.28)}
+.lx-hero>i{display:block;font:700 40px/1.1 Cinzel,serif;font-style:normal;color:var(--g)}
+.lx-hero small{display:block;letter-spacing:.06em;opacity:.85}
+.lx.unit .lx-hero h4{color:#fff;margin:6px 0 0;font-size:23px}
+.lx-hero::after{content:"◆";display:block;margin:10px auto 0;width:180px;color:var(--g);font-size:11px;background:linear-gradient(var(--g),var(--g)) left center/70px 1px no-repeat,linear-gradient(var(--g),var(--g)) right center/70px 1px no-repeat}
+.lx-note{text-align:center;font-size:13px;opacity:.65}
+.lx-q{margin:22px auto;max-width:560px;text-align:center;background:var(--iv);border-block:3px double var(--g);border-radius:8px;padding:18px 22px;font-size:19px;font-weight:700;color:var(--n)}
+.lx-q::before{content:"❝";display:block;color:var(--g);font-size:30px;line-height:1}
+.lx.unit .lx-h{display:flex;align-items:center;gap:12px;text-align:center;margin:34px 0 14px;font-size:19px}
+.lx-h::before,.lx-h::after{content:"";flex:1;height:1px;min-width:16px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.lx-why>p:last-child,.lx-gem{background:var(--iv);border:1px solid var(--g);outline:1px solid var(--g);outline-offset:-6px;border-radius:12px;padding:18px 20px}
+.lx-gem{margin:24px 0;text-align:center}.lx-gem>b{display:block;color:var(--g);margin-bottom:4px}
+.lx-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.lx .term{margin:0;border-top:4px solid var(--n);border-bottom:2px solid var(--g);text-align:center}
+.lx .term bdi{text-align:center!important;display:block}.lx .term em{display:block;font-style:normal;font-weight:700;color:#8a6a2c}
+.lx-psy{background:linear-gradient(160deg,#14213D,#0f1a33);color:#F7F1E3;border-radius:16px;padding:20px;border-inline-start:5px solid var(--g)}
+.lx.unit .lx-psy h5{color:#F3DE9E;font-size:17px}
+.lx-tag{display:inline-block;background:var(--g);color:#14213D;font-weight:700;font-size:13px;border-radius:999px;padding:2px 14px}
+.lx-intro{font-weight:700;margin-top:18px}
+.lx-steps{list-style:none;padding:0;counter-reset:s}
+.lx-steps li{counter-increment:s;position:relative;padding:10px 0;padding-inline-start:48px;border-bottom:1px dashed var(--g)}
+.lx-steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:10px;width:32px;height:32px;line-height:32px;border-radius:50%;text-align:center;background:var(--n);color:#F3DE9E;font-weight:700}
+.lx-ref{display:grid;gap:10px}.lx-ref>div{display:flex;gap:12px;align-items:center;background:#fff;border:1px dashed var(--g);border-radius:12px;padding:4px 14px}
+.lx-ref i{font:700 26px Cinzel,serif;color:var(--g)}
+.lx-obj{margin:18px 0;background:#fff;border:1px solid var(--g);border-radius:14px;padding:12px 18px;border-inline-start:8px solid var(--n)}.lx-obj>b{color:var(--g)}
+.lx-pr section{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;padding-inline-start:58px;margin:12px 0;box-shadow:0 4px 12px rgba(20,33,61,.05)}
+.lx-pr section>i{position:absolute;inset-inline-start:14px;top:16px;width:30px;height:30px;line-height:28px;text-align:center;font-style:normal;font-weight:700;border:1px solid var(--g);transform:rotate(45deg);color:var(--n)}
+.lx-pr section>i{font-size:13px}.lx.unit .lx-pr h5{margin:0;font-size:16px}.lx-pr p{margin:6px 0 0}
+.lx-ex{margin:24px 0;border:1px solid var(--g);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,var(--iv),#fff)}
+.lx-chat{display:flex;flex-direction:column;gap:10px}.lx-chat>div{max-width:85%;border-radius:16px;padding:8px 16px}.lx-chat p{margin:2px 0}.lx-chat small{font-weight:700;color:var(--g)}
+.lx-chat .s{align-self:flex-start;background:var(--n);color:#fff;border-end-start-radius:2px}.lx-chat .g{align-self:flex-end;background:var(--iv);border:1px solid var(--g);border-end-end-radius:2px}.lx-chat .g small{color:#8a6a2c}
+.lx-bad{list-style:none;padding:0}.lx-bad li{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--err);border-radius:10px;padding:8px 14px;margin:8px 0}.lx-bad li::before{content:"✕";color:var(--err);font-weight:700}
+.lx-fig{margin:24px 0;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--g);box-shadow:inset 0 0 0 8px var(--iv),inset 0 0 0 9px var(--g);display:grid;place-items:center;overflow:hidden;position:relative}
+.lx-fig::before{content:"◆";color:var(--g);font-size:28px}.lx-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lx-file{margin-top:28px;border:2px solid var(--n);border-radius:14px;padding:14px 18px;background:#fff}
+.lx-case{border:1px solid var(--g);border-radius:16px;overflow:hidden;margin:22px 0;background:#fff;box-shadow:0 8px 20px rgba(20,33,61,.08)}
+.lx-case>.hd{display:flex;align-items:center;gap:14px;background:var(--n);padding:12px 18px}.lx-case>.hd i{font:700 24px Cinzel,serif;color:var(--g)}.lx.unit .lx-case h5{color:#fff;margin:0}
+.lx-case>div{padding:10px 18px;border-bottom:1px solid var(--line)}.lx-case>div>b{color:#8a6a2c}.lx-case p{margin:2px 0}.lx-case .c0{font-weight:700}.lx-case .c2{background:var(--iv)}.lx-case .c3{border:0}.lx-case .c3>b{color:var(--err)}
+.lx-warn h5{border-inline-start:4px solid var(--g)!important;padding-inline-start:10px!important}
+.lx-ask{margin:28px 0 8px;text-align:center;border:3px double var(--g);border-radius:16px;background:var(--iv);padding:18px}.lx-ask>b{color:var(--g)}.lx-ask .q{font-size:19px;font-weight:700;color:var(--n)}.lx-ask small{opacity:.75}
 </style>
 </head>
 <body>
@@ -534,7 +579,7 @@ function chrome(){
   document.querySelector('meta[name=theme-color]').content=lx?"#C9A45C":br?"#5E1326":ol?"#295039":"#14213D";
   document.documentElement.style.backgroundColor=document.querySelector("meta[name=theme-color]").content;
   const hb=$("#home");hb.classList.toggle("static",f);hb.tabIndex=f?-1:0;
-  app.classList.toggle("wide",S.screen==="dept-list");const pg=S.screen==="dept-view"||(S.screen==="skill-view"&&!!SKILLS.find(x=>x.id===S.skillId)?.pages);app.classList.toggle("crs",pg);if(!pg)side=false;
+  app.classList.toggle("wide",S.screen==="dept-list");const pg=S.screen==="dept-view"||(S.screen==="skill-view"&&!!SKILLS.find(x=>x.id===S.skillId)?.pages)||(S.screen==="lux-view"&&!!LUX.find(x=>x.id===S.luxId)?.pages);app.classList.toggle("crs",pg);if(!pg)side=false;
   $("#tbar").hidden=!BARS.includes(S.screen);app.classList.toggle("pat",S.screen==="beyond-grid");
   const cur=S.screen==="dash"?"dash":["profile","about","refs"].includes(S.screen)?"profile":"home";
   topMenus();
@@ -585,6 +630,19 @@ const widgets=()=>{
   app.querySelectorAll(".flip").forEach(e=>{e.innerHTML=`<span class="fi"><span class="ff">${esc(e.dataset.f)}</span><span class="fb">${esc(e.dataset.b)}</span></span>`;e.tabIndex=0;e.setAttribute("role","button");e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();e.onclick()}}});
   app.querySelectorAll(".stabs").forEach(w=>{const bs=w.querySelectorAll("[data-st]"),ps=w.querySelectorAll(".pane");bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((o,j)=>o.classList.toggle("s",j!==i));ps.forEach((p,j)=>p.hidden=j!==i)})});
 };
+function luxPaged(x){
+  const ar=S.lang==="ar",n=x.pages.length;
+  if(S.luxSeen!==x.id){S.luxSeen=x.id;S.skillPage=0;save()}
+  const cur=Math.min(S.skillPage||0,n-1),key=i=>"lux-"+x.id+"-p"+i;
+  const jump=i=>{side=false;S.skillPage=i;save();hset(true);render();scrollTo(0,0)};
+  const list=x.pages.map((p,i)=>`<button type="button" class="tl ${i===cur?"on":""} ${S.donePages[key(i)]?"done":""}" data-s="${i}"><i>${S.donePages[key(i)]?"✓":""}</i><span>${tx(p.title)}</span></button>`).join("");
+  app.innerHTML=`<div class="crsw ${S.sideOff?"off":""} ${side?"open":""}" dir="ltr"><div class="shade"></div><aside class="side" dir="${L().dir}" aria-label="${ar?"دروس المعيار":"Standard lessons"}">${list}</aside><div class="cmain" dir="${L().dir}"><button type="button" class="cbar" aria-label="${ar?"فتح أو إغلاق القايمة":"Open or close the menu"}"><b>☰</b><span>${tx(x.pages[cur].title)}<em><u style="width:${Math.round((cur+1)/n*100)}%"></u></em></span></button><div class="card"><div class="body" style="white-space:normal">${tx(x.pages[cur].body)}</div><div class="row sp"><button type="button" id="nxt">${cur<n-1?t("next"):t("markDone")}</button></div></div></div></div>`;
+  $(".cbar").onclick=()=>{if(matchMedia("(max-width:820px)").matches){side=!side}else{S.sideOff=!S.sideOff;save()}render()};
+  $(".shade").onclick=()=>{side=false;render()};
+  app.querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>jump(+e.dataset.s));
+  widgets();
+  on("#nxt",()=>{S.donePages[key(cur)]=true;if(cur<n-1)jump(cur+1);else{S.readLux[x.id]=true;save();go("lux-grid")}});
+}
 function paged(s){
   const ar=S.lang==="ar",titles=[...s.pages.map(p=>p.title),s.quizTitle],n=titles.length,cur=Math.min(S.skillPage||0,n-1);
   const done=i=>i<n-1?!!S.donePages[s.id+"-p"+i]:!!S.doneSkills[s.id];
@@ -659,6 +717,7 @@ home(){
   const x=LUX.find(y=>y.id===S.luxId)||LUX[0];
   S.last={k:"lux",id:x.id};save();
   setBar(tx(x.title),"",()=>go("lux-grid"));
+  if(x.pages)return luxPaged(x);
   const ls=(k,a)=>a&&a.length?`<h3>${t(k)}</h3><ul>${a.map(i=>`<li>${tx(i)}</li>`).join("")}</ul>`:"";
   app.innerHTML=`<div class="card">${x.note?`<p><b>${tx(x.note)}</b></p>`:""}<div class="body">${tx(x.reading)||`<p class="mut">${t("soon")}</p>`}</div>${ls("scen",x.scenarios)}${ls("ex",x.examples)}<button type="button" id="b">${t("markDone")}</button></div>`;
   on("#b",()=>{S.readLux[x.id]=true;go("lux-grid")});
